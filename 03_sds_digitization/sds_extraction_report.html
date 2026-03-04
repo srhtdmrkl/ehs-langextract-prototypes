@@ -1,0 +1,621 @@
+<html><body style='font-family: sans-serif; max-width: 900px; margin: auto; padding: 20px;'><h1>LangExtract SDS Parser Prototype</h1><p>This prototype demonstrates extracting specific chemical inventory fields from inconsistently formatted SDS excerpts.</p><h2>SDS Excerpt 1</h2><iframe srcdoc="&lt;style&gt;
+.lx-highlight { position: relative; border-radius:3px; padding:1px 2px;}
+.lx-highlight .lx-tooltip {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+  background: #333;
+  color: #fff;
+  text-align: left;
+  border-radius: 4px;
+  padding: 6px 8px;
+  position: absolute;
+  z-index: 1000;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  max-width: 240px;
+  white-space: normal;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.lx-highlight:hover .lx-tooltip { visibility: visible; opacity:1; }
+.lx-animated-wrapper { max-width: 100%; font-family: Arial, sans-serif; }
+.lx-controls {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 8px;
+  padding: 12px; margin-bottom: 16px;
+}
+.lx-button-row {
+  display: flex; justify-content: center; gap: 8px; margin-bottom: 12px;
+}
+.lx-control-btn {
+  background: #4285f4; color: white; border: none; border-radius: 4px;
+  padding: 8px 16px; cursor: pointer; font-size: 13px; font-weight: 500;
+  transition: background-color 0.2s;
+}
+.lx-control-btn:hover { background: #3367d6; }
+.lx-progress-container {
+  margin-bottom: 8px;
+}
+.lx-progress-slider {
+  width: 100%; margin: 0; appearance: none; height: 6px;
+  background: #ddd; border-radius: 3px; outline: none;
+}
+.lx-progress-slider::-webkit-slider-thumb {
+  appearance: none; width: 18px; height: 18px; background: #4285f4;
+  border-radius: 50%; cursor: pointer;
+}
+.lx-progress-slider::-moz-range-thumb {
+  width: 18px; height: 18px; background: #4285f4; border-radius: 50%;
+  cursor: pointer; border: none;
+}
+.lx-status-text {
+  text-align: center; font-size: 12px; color: #666; margin-top: 4px;
+}
+.lx-text-window {
+  font-family: monospace; white-space: pre-wrap; border: 1px solid #90caf9;
+  padding: 12px; max-height: 260px; overflow-y: auto; margin-bottom: 12px;
+  line-height: 1.6;
+}
+.lx-attributes-panel {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 6px;
+  padding: 8px 10px; margin-top: 8px; font-size: 13px;
+}
+.lx-current-highlight {
+  border-bottom: 4px solid #ff4444;
+  font-weight: bold;
+  animation: lx-pulse 1s ease-in-out;
+}
+@keyframes lx-pulse {
+  0% { text-decoration-color: #ff4444; }
+  50% { text-decoration-color: #ff0000; }
+  100% { text-decoration-color: #ff4444; }
+}
+.lx-legend {
+  font-size: 12px; margin-bottom: 8px;
+  padding-bottom: 8px; border-bottom: 1px solid #e0e0e0;
+}
+.lx-label {
+  display: inline-block;
+  padding: 2px 4px;
+  border-radius: 3px;
+  margin-right: 4px;
+  color: #000;
+}
+.lx-attr-key {
+  font-weight: 600;
+  color: #1565c0;
+  letter-spacing: 0.3px;
+}
+.lx-attr-value {
+  font-weight: 400;
+  opacity: 0.85;
+  letter-spacing: 0.2px;
+}
+
+/* Add optimizations with larger fonts and better readability for GIFs */
+.lx-gif-optimized .lx-text-window { font-size: 16px; line-height: 1.8; }
+.lx-gif-optimized .lx-attributes-panel { font-size: 15px; }
+.lx-gif-optimized .lx-current-highlight { text-decoration-thickness: 4px; }
+&lt;/style&gt;
+    &lt;div class=&quot;lx-animated-wrapper lx-gif-optimized&quot;&gt;
+      &lt;div class=&quot;lx-attributes-panel&quot;&gt;
+        &lt;div class=&quot;lx-legend&quot;&gt;Highlights Legend: &lt;span class=&quot;lx-label&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;ChemicalHazard&lt;/span&gt;&lt;/div&gt;
+        &lt;div id=&quot;attributesContainer&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;lx-text-window&quot; id=&quot;textWindow&quot;&gt;
+        SECTION 1: IDENTIFICATION
+&lt;span class=&quot;lx-highlight lx-current-highlight&quot; data-idx=&quot;0&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;Product Name: Industrial Degreaser Pro&lt;/span&gt;
+Product Code: IDP-774
+Manufacturer: CleanTech Solutions Inc.
+Emergency Phone: 1-800-555-0199
+
+SECTION 2: HAZARD IDENTIFICATION
+Signal Word: DANGER
+Hazard Statements: Causes severe skin burns and eye damage. May be fatal if swallowed and enters airways. Flammable liquid and vapor.
+
+SECTION 3: COMPOSITION/INFORMATION ON INGREDIENTS
+Chemical Name          CAS No.     Weight-%
+Sodium Hydroxide       1310-73-2   10-15
+Isopropanol            67-63-0     5-10
+Water                  7732-18-5   Balance
+
+SECTION 8: EXPOSURE CONTROLS/PERSONAL PROTECTION
+Eye/Face Protection: Wear chemical splash goggles and face shield.
+Skin Protection: Wear chemical-resistant gloves (Nitrile or Neoprene). Wear impervious apron to prevent skin contact.
+Respiratory Protection: Use NIOSH-approved respirator if ventilation is inadequate.
+
+SECTION 10: STABILITY AND REACTIVITY
+Reactivity: Reacts violently with strong acids.
+&lt;span class=&quot;lx-highlight&quot; data-idx=&quot;1&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;Incompatible Materials: Strong oxidizing agents, acids, aluminum, zinc.&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;lx-controls&quot;&gt;
+        &lt;div class=&quot;lx-button-row&quot;&gt;
+          &lt;button class=&quot;lx-control-btn&quot; onclick=&quot;playPause()&quot;&gt;▶️ Play&lt;/button&gt;
+          &lt;button class=&quot;lx-control-btn&quot; onclick=&quot;prevExtraction()&quot;&gt;⏮ Previous&lt;/button&gt;
+          &lt;button class=&quot;lx-control-btn&quot; onclick=&quot;nextExtraction()&quot;&gt;⏭ Next&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;lx-progress-container&quot;&gt;
+          &lt;input type=&quot;range&quot; id=&quot;progressSlider&quot; class=&quot;lx-progress-slider&quot;
+                 min=&quot;0&quot; max=&quot;1&quot; value=&quot;0&quot;
+                 onchange=&quot;jumpToExtraction(this.value)&quot;&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;lx-status-text&quot;&gt;
+          Entity &lt;span id=&quot;entityInfo&quot;&gt;1/2&lt;/span&gt; |
+          Pos &lt;span id=&quot;posInfo&quot;&gt;[26-64]&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;script&gt;
+      (function() {
+        const extractions = [{&quot;index&quot;: 0, &quot;class&quot;: &quot;ChemicalHazard&quot;, &quot;text&quot;: &quot;Product Name: Industrial Degreaser Pro&quot;, &quot;color&quot;: &quot;#D2E3FC&quot;, &quot;startPos&quot;: 26, &quot;endPos&quot;: 64, &quot;beforeText&quot;: &quot;SECTION 1: IDENTIFICATION\n&quot;, &quot;extractionText&quot;: &quot;Product Name: Industrial Degreaser Pro&quot;, &quot;afterText&quot;: &quot;\nProduct Code: IDP-774\nManufacturer: CleanTech Solutions Inc.\nEmergency Phone: 1-800-555-0199\n\nSECTION 2: HAZARD IDENTIFICATION\nSignal Word: DANGER\nHa&quot;, &quot;attributesHtml&quot;: &quot;&lt;div&gt;&lt;strong&gt;class:&lt;/strong&gt; ChemicalHazard&lt;/div&gt;&lt;div&gt;&lt;strong&gt;attributes:&lt;/strong&gt; {&lt;span class=\&quot;lx-attr-key\&quot;&gt;chemical_name&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Industrial Degreaser Pro&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;cas_number&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;1310-73-2&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;signal_word&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;DANGER&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;required_ppe&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;chemical splash goggles, face shield, chemical-resistant gloves (Nitrile or Neoprene), impervious apron, NIOSH-approved respirator&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;incompatible_materials&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;strong acids&lt;/span&gt;}&lt;/div&gt;&quot;}, {&quot;index&quot;: 1, &quot;class&quot;: &quot;ChemicalHazard&quot;, &quot;text&quot;: &quot;Incompatible Materials: Strong oxidizing agents, acids, aluminum, zinc.&quot;, &quot;color&quot;: &quot;#D2E3FC&quot;, &quot;startPos&quot;: 970, &quot;endPos&quot;: 1041, &quot;beforeText&quot;: &quot;on: Use NIOSH-approved respirator if ventilation is inadequate.\n\nSECTION 10: STABILITY AND REACTIVITY\nReactivity: Reacts violently with strong acids.\n&quot;, &quot;extractionText&quot;: &quot;Incompatible Materials: Strong oxidizing agents, acids, aluminum, zinc.&quot;, &quot;afterText&quot;: &quot;&quot;, &quot;attributesHtml&quot;: &quot;&lt;div&gt;&lt;strong&gt;class:&lt;/strong&gt; ChemicalHazard&lt;/div&gt;&lt;div&gt;&lt;strong&gt;attributes:&lt;/strong&gt; {&lt;span class=\&quot;lx-attr-key\&quot;&gt;incompatible_materials&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Strong oxidizing agents, acids, aluminum, zinc&lt;/span&gt;}&lt;/div&gt;&quot;}];
+        let currentIndex = 0;
+        let isPlaying = false;
+        let animationInterval = null;
+        let animationSpeed = 1.0;
+
+        function updateDisplay() {
+          const extraction = extractions[currentIndex];
+          if (!extraction) return;
+
+          document.getElementById(&#x27;attributesContainer&#x27;).innerHTML = extraction.attributesHtml;
+          document.getElementById(&#x27;entityInfo&#x27;).textContent = (currentIndex + 1) + &#x27;/&#x27; + extractions.length;
+          document.getElementById(&#x27;posInfo&#x27;).textContent = &#x27;[&#x27; + extraction.startPos + &#x27;-&#x27; + extraction.endPos + &#x27;]&#x27;;
+          document.getElementById(&#x27;progressSlider&#x27;).value = currentIndex;
+
+          const playBtn = document.querySelector(&#x27;.lx-control-btn&#x27;);
+          if (playBtn) playBtn.textContent = isPlaying ? &#x27;⏸ Pause&#x27; : &#x27;▶️ Play&#x27;;
+
+          const prevHighlight = document.querySelector(&#x27;.lx-text-window .lx-current-highlight&#x27;);
+          if (prevHighlight) prevHighlight.classList.remove(&#x27;lx-current-highlight&#x27;);
+          const currentSpan = document.querySelector(&#x27;.lx-text-window span[data-idx=&quot;&#x27; + currentIndex + &#x27;&quot;]&#x27;);
+          if (currentSpan) {
+            currentSpan.classList.add(&#x27;lx-current-highlight&#x27;);
+            currentSpan.scrollIntoView({block: &#x27;center&#x27;, behavior: &#x27;smooth&#x27;});
+          }
+        }
+
+        function nextExtraction() {
+          currentIndex = (currentIndex + 1) % extractions.length;
+          updateDisplay();
+        }
+
+        function prevExtraction() {
+          currentIndex = (currentIndex - 1 + extractions.length) % extractions.length;
+          updateDisplay();
+        }
+
+        function jumpToExtraction(index) {
+          currentIndex = parseInt(index);
+          updateDisplay();
+        }
+
+        function playPause() {
+          if (isPlaying) {
+            clearInterval(animationInterval);
+            isPlaying = false;
+          } else {
+            animationInterval = setInterval(nextExtraction, animationSpeed * 1000);
+            isPlaying = true;
+          }
+          updateDisplay();
+        }
+
+        window.playPause = playPause;
+        window.nextExtraction = nextExtraction;
+        window.prevExtraction = prevExtraction;
+        window.jumpToExtraction = jumpToExtraction;
+
+        updateDisplay();
+      })();
+    &lt;/script&gt;" width='100%' height='400px' style='border: 1px solid #ddd; border-radius: 8px;'></iframe><h2>SDS Excerpt 2</h2><iframe srcdoc="&lt;style&gt;
+.lx-highlight { position: relative; border-radius:3px; padding:1px 2px;}
+.lx-highlight .lx-tooltip {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+  background: #333;
+  color: #fff;
+  text-align: left;
+  border-radius: 4px;
+  padding: 6px 8px;
+  position: absolute;
+  z-index: 1000;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  max-width: 240px;
+  white-space: normal;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.lx-highlight:hover .lx-tooltip { visibility: visible; opacity:1; }
+.lx-animated-wrapper { max-width: 100%; font-family: Arial, sans-serif; }
+.lx-controls {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 8px;
+  padding: 12px; margin-bottom: 16px;
+}
+.lx-button-row {
+  display: flex; justify-content: center; gap: 8px; margin-bottom: 12px;
+}
+.lx-control-btn {
+  background: #4285f4; color: white; border: none; border-radius: 4px;
+  padding: 8px 16px; cursor: pointer; font-size: 13px; font-weight: 500;
+  transition: background-color 0.2s;
+}
+.lx-control-btn:hover { background: #3367d6; }
+.lx-progress-container {
+  margin-bottom: 8px;
+}
+.lx-progress-slider {
+  width: 100%; margin: 0; appearance: none; height: 6px;
+  background: #ddd; border-radius: 3px; outline: none;
+}
+.lx-progress-slider::-webkit-slider-thumb {
+  appearance: none; width: 18px; height: 18px; background: #4285f4;
+  border-radius: 50%; cursor: pointer;
+}
+.lx-progress-slider::-moz-range-thumb {
+  width: 18px; height: 18px; background: #4285f4; border-radius: 50%;
+  cursor: pointer; border: none;
+}
+.lx-status-text {
+  text-align: center; font-size: 12px; color: #666; margin-top: 4px;
+}
+.lx-text-window {
+  font-family: monospace; white-space: pre-wrap; border: 1px solid #90caf9;
+  padding: 12px; max-height: 260px; overflow-y: auto; margin-bottom: 12px;
+  line-height: 1.6;
+}
+.lx-attributes-panel {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 6px;
+  padding: 8px 10px; margin-top: 8px; font-size: 13px;
+}
+.lx-current-highlight {
+  border-bottom: 4px solid #ff4444;
+  font-weight: bold;
+  animation: lx-pulse 1s ease-in-out;
+}
+@keyframes lx-pulse {
+  0% { text-decoration-color: #ff4444; }
+  50% { text-decoration-color: #ff0000; }
+  100% { text-decoration-color: #ff4444; }
+}
+.lx-legend {
+  font-size: 12px; margin-bottom: 8px;
+  padding-bottom: 8px; border-bottom: 1px solid #e0e0e0;
+}
+.lx-label {
+  display: inline-block;
+  padding: 2px 4px;
+  border-radius: 3px;
+  margin-right: 4px;
+  color: #000;
+}
+.lx-attr-key {
+  font-weight: 600;
+  color: #1565c0;
+  letter-spacing: 0.3px;
+}
+.lx-attr-value {
+  font-weight: 400;
+  opacity: 0.85;
+  letter-spacing: 0.2px;
+}
+
+/* Add optimizations with larger fonts and better readability for GIFs */
+.lx-gif-optimized .lx-text-window { font-size: 16px; line-height: 1.8; }
+.lx-gif-optimized .lx-attributes-panel { font-size: 15px; }
+.lx-gif-optimized .lx-current-highlight { text-decoration-thickness: 4px; }
+&lt;/style&gt;
+    &lt;div class=&quot;lx-animated-wrapper lx-gif-optimized&quot;&gt;
+      &lt;div class=&quot;lx-attributes-panel&quot;&gt;
+        &lt;div class=&quot;lx-legend&quot;&gt;Highlights Legend: &lt;span class=&quot;lx-label&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;ChemicalHazard&lt;/span&gt;&lt;/div&gt;
+        &lt;div id=&quot;attributesContainer&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;lx-text-window&quot; id=&quot;textWindow&quot;&gt;
+        1. IDENTIFICATION OF THE SUBSTANCE/PREPARATION
+&lt;span class=&quot;lx-highlight lx-current-highlight&quot; data-idx=&quot;0&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;Product Identifier: Rust-Off Penetrating Oil&lt;/span&gt;
+Recommended Use: Lubricant and rust penetrant.
+
+2. HAZARDS IDENTIFICATION
+Classification: Flammable Aerosol - Category 1.
+Signal Word: Warning
+Hazard Statements: Extremely flammable aerosol. Contains gas under pressure; may explode if heated.
+
+3. COMPOSITION
+Name: Distillates (petroleum), hydrotreated light
+CAS#: 64742-47-8
+
+8. EXPOSURE CONTROLS / PERSONAL PROTECTION
+Personal Protection Equipment:
+Eyes: Safety glasses with side shields are recommended.
+Hands: Wear protective gloves. Viton or Nitrile are recommended.
+
+10. STABILITY AND REACTIVITY
+Conditions to Avoid: Heat, sparks, flames.
+Materials to Avoid: Strong oxidizers.
+      &lt;/div&gt;
+      &lt;div class=&quot;lx-controls&quot;&gt;
+        &lt;div class=&quot;lx-button-row&quot;&gt;
+          &lt;button class=&quot;lx-control-btn&quot; onclick=&quot;playPause()&quot;&gt;▶️ Play&lt;/button&gt;
+          &lt;button class=&quot;lx-control-btn&quot; onclick=&quot;prevExtraction()&quot;&gt;⏮ Previous&lt;/button&gt;
+          &lt;button class=&quot;lx-control-btn&quot; onclick=&quot;nextExtraction()&quot;&gt;⏭ Next&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;lx-progress-container&quot;&gt;
+          &lt;input type=&quot;range&quot; id=&quot;progressSlider&quot; class=&quot;lx-progress-slider&quot;
+                 min=&quot;0&quot; max=&quot;0&quot; value=&quot;0&quot;
+                 onchange=&quot;jumpToExtraction(this.value)&quot;&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;lx-status-text&quot;&gt;
+          Entity &lt;span id=&quot;entityInfo&quot;&gt;1/1&lt;/span&gt; |
+          Pos &lt;span id=&quot;posInfo&quot;&gt;[47-91]&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;script&gt;
+      (function() {
+        const extractions = [{&quot;index&quot;: 0, &quot;class&quot;: &quot;ChemicalHazard&quot;, &quot;text&quot;: &quot;Product Identifier: Rust-Off Penetrating Oil&quot;, &quot;color&quot;: &quot;#D2E3FC&quot;, &quot;startPos&quot;: 47, &quot;endPos&quot;: 91, &quot;beforeText&quot;: &quot;1. IDENTIFICATION OF THE SUBSTANCE/PREPARATION\n&quot;, &quot;extractionText&quot;: &quot;Product Identifier: Rust-Off Penetrating Oil&quot;, &quot;afterText&quot;: &quot;\nRecommended Use: Lubricant and rust penetrant.\n\n2. HAZARDS IDENTIFICATION\nClassification: Flammable Aerosol - Category 1.\nSignal Word: Warning\nHazard&quot;, &quot;attributesHtml&quot;: &quot;&lt;div&gt;&lt;strong&gt;class:&lt;/strong&gt; ChemicalHazard&lt;/div&gt;&lt;div&gt;&lt;strong&gt;attributes:&lt;/strong&gt; {&lt;span class=\&quot;lx-attr-key\&quot;&gt;chemical_name&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Rust-Off Penetrating Oil&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;cas_number&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;64742-47-8&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;signal_word&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Warning&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;required_ppe&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Safety glasses with side shields, protective gloves, Viton or Nitrile&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;incompatible_materials&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Strong oxidizers&lt;/span&gt;}&lt;/div&gt;&quot;}];
+        let currentIndex = 0;
+        let isPlaying = false;
+        let animationInterval = null;
+        let animationSpeed = 1.0;
+
+        function updateDisplay() {
+          const extraction = extractions[currentIndex];
+          if (!extraction) return;
+
+          document.getElementById(&#x27;attributesContainer&#x27;).innerHTML = extraction.attributesHtml;
+          document.getElementById(&#x27;entityInfo&#x27;).textContent = (currentIndex + 1) + &#x27;/&#x27; + extractions.length;
+          document.getElementById(&#x27;posInfo&#x27;).textContent = &#x27;[&#x27; + extraction.startPos + &#x27;-&#x27; + extraction.endPos + &#x27;]&#x27;;
+          document.getElementById(&#x27;progressSlider&#x27;).value = currentIndex;
+
+          const playBtn = document.querySelector(&#x27;.lx-control-btn&#x27;);
+          if (playBtn) playBtn.textContent = isPlaying ? &#x27;⏸ Pause&#x27; : &#x27;▶️ Play&#x27;;
+
+          const prevHighlight = document.querySelector(&#x27;.lx-text-window .lx-current-highlight&#x27;);
+          if (prevHighlight) prevHighlight.classList.remove(&#x27;lx-current-highlight&#x27;);
+          const currentSpan = document.querySelector(&#x27;.lx-text-window span[data-idx=&quot;&#x27; + currentIndex + &#x27;&quot;]&#x27;);
+          if (currentSpan) {
+            currentSpan.classList.add(&#x27;lx-current-highlight&#x27;);
+            currentSpan.scrollIntoView({block: &#x27;center&#x27;, behavior: &#x27;smooth&#x27;});
+          }
+        }
+
+        function nextExtraction() {
+          currentIndex = (currentIndex + 1) % extractions.length;
+          updateDisplay();
+        }
+
+        function prevExtraction() {
+          currentIndex = (currentIndex - 1 + extractions.length) % extractions.length;
+          updateDisplay();
+        }
+
+        function jumpToExtraction(index) {
+          currentIndex = parseInt(index);
+          updateDisplay();
+        }
+
+        function playPause() {
+          if (isPlaying) {
+            clearInterval(animationInterval);
+            isPlaying = false;
+          } else {
+            animationInterval = setInterval(nextExtraction, animationSpeed * 1000);
+            isPlaying = true;
+          }
+          updateDisplay();
+        }
+
+        window.playPause = playPause;
+        window.nextExtraction = nextExtraction;
+        window.prevExtraction = prevExtraction;
+        window.jumpToExtraction = jumpToExtraction;
+
+        updateDisplay();
+      })();
+    &lt;/script&gt;" width='100%' height='400px' style='border: 1px solid #ddd; border-radius: 8px;'></iframe><h2>SDS Excerpt 3</h2><iframe srcdoc="&lt;style&gt;
+.lx-highlight { position: relative; border-radius:3px; padding:1px 2px;}
+.lx-highlight .lx-tooltip {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+  background: #333;
+  color: #fff;
+  text-align: left;
+  border-radius: 4px;
+  padding: 6px 8px;
+  position: absolute;
+  z-index: 1000;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  max-width: 240px;
+  white-space: normal;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.lx-highlight:hover .lx-tooltip { visibility: visible; opacity:1; }
+.lx-animated-wrapper { max-width: 100%; font-family: Arial, sans-serif; }
+.lx-controls {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 8px;
+  padding: 12px; margin-bottom: 16px;
+}
+.lx-button-row {
+  display: flex; justify-content: center; gap: 8px; margin-bottom: 12px;
+}
+.lx-control-btn {
+  background: #4285f4; color: white; border: none; border-radius: 4px;
+  padding: 8px 16px; cursor: pointer; font-size: 13px; font-weight: 500;
+  transition: background-color 0.2s;
+}
+.lx-control-btn:hover { background: #3367d6; }
+.lx-progress-container {
+  margin-bottom: 8px;
+}
+.lx-progress-slider {
+  width: 100%; margin: 0; appearance: none; height: 6px;
+  background: #ddd; border-radius: 3px; outline: none;
+}
+.lx-progress-slider::-webkit-slider-thumb {
+  appearance: none; width: 18px; height: 18px; background: #4285f4;
+  border-radius: 50%; cursor: pointer;
+}
+.lx-progress-slider::-moz-range-thumb {
+  width: 18px; height: 18px; background: #4285f4; border-radius: 50%;
+  cursor: pointer; border: none;
+}
+.lx-status-text {
+  text-align: center; font-size: 12px; color: #666; margin-top: 4px;
+}
+.lx-text-window {
+  font-family: monospace; white-space: pre-wrap; border: 1px solid #90caf9;
+  padding: 12px; max-height: 260px; overflow-y: auto; margin-bottom: 12px;
+  line-height: 1.6;
+}
+.lx-attributes-panel {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 6px;
+  padding: 8px 10px; margin-top: 8px; font-size: 13px;
+}
+.lx-current-highlight {
+  border-bottom: 4px solid #ff4444;
+  font-weight: bold;
+  animation: lx-pulse 1s ease-in-out;
+}
+@keyframes lx-pulse {
+  0% { text-decoration-color: #ff4444; }
+  50% { text-decoration-color: #ff0000; }
+  100% { text-decoration-color: #ff4444; }
+}
+.lx-legend {
+  font-size: 12px; margin-bottom: 8px;
+  padding-bottom: 8px; border-bottom: 1px solid #e0e0e0;
+}
+.lx-label {
+  display: inline-block;
+  padding: 2px 4px;
+  border-radius: 3px;
+  margin-right: 4px;
+  color: #000;
+}
+.lx-attr-key {
+  font-weight: 600;
+  color: #1565c0;
+  letter-spacing: 0.3px;
+}
+.lx-attr-value {
+  font-weight: 400;
+  opacity: 0.85;
+  letter-spacing: 0.2px;
+}
+
+/* Add optimizations with larger fonts and better readability for GIFs */
+.lx-gif-optimized .lx-text-window { font-size: 16px; line-height: 1.8; }
+.lx-gif-optimized .lx-attributes-panel { font-size: 15px; }
+.lx-gif-optimized .lx-current-highlight { text-decoration-thickness: 4px; }
+&lt;/style&gt;
+    &lt;div class=&quot;lx-animated-wrapper lx-gif-optimized&quot;&gt;
+      &lt;div class=&quot;lx-attributes-panel&quot;&gt;
+        &lt;div class=&quot;lx-legend&quot;&gt;Highlights Legend: &lt;span class=&quot;lx-label&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;ChemicalHazard&lt;/span&gt;&lt;/div&gt;
+        &lt;div id=&quot;attributesContainer&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;lx-text-window&quot; id=&quot;textWindow&quot;&gt;
+        SAFETY DATA SHEET
+Section 1: Identification
+&lt;span class=&quot;lx-highlight lx-current-highlight&quot; data-idx=&quot;0&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;Product: Simple Wipe Disinfectant&lt;/span&gt;
+Active Ingredient: Benzalkonium Chloride (CAS: 8001-54-5)
+
+Section 2: Hazard Identification
+Note: This product is not classified as hazardous according to OSHA Hazard Communication Standard.
+Signal Word: None.
+
+Section 8: Personal Protection
+General ventilation is sufficient. No special protective equipment is required for normal handling. If splashing is expected, safety glasses are advised.
+
+Section 10: Stability
+Stable under normal conditions. Do not mix with bleach or anionic soaps.
+      &lt;/div&gt;
+      &lt;div class=&quot;lx-controls&quot;&gt;
+        &lt;div class=&quot;lx-button-row&quot;&gt;
+          &lt;button class=&quot;lx-control-btn&quot; onclick=&quot;playPause()&quot;&gt;▶️ Play&lt;/button&gt;
+          &lt;button class=&quot;lx-control-btn&quot; onclick=&quot;prevExtraction()&quot;&gt;⏮ Previous&lt;/button&gt;
+          &lt;button class=&quot;lx-control-btn&quot; onclick=&quot;nextExtraction()&quot;&gt;⏭ Next&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;lx-progress-container&quot;&gt;
+          &lt;input type=&quot;range&quot; id=&quot;progressSlider&quot; class=&quot;lx-progress-slider&quot;
+                 min=&quot;0&quot; max=&quot;0&quot; value=&quot;0&quot;
+                 onchange=&quot;jumpToExtraction(this.value)&quot;&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;lx-status-text&quot;&gt;
+          Entity &lt;span id=&quot;entityInfo&quot;&gt;1/1&lt;/span&gt; |
+          Pos &lt;span id=&quot;posInfo&quot;&gt;[44-77]&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;script&gt;
+      (function() {
+        const extractions = [{&quot;index&quot;: 0, &quot;class&quot;: &quot;ChemicalHazard&quot;, &quot;text&quot;: &quot;Product: Simple Wipe Disinfectant&quot;, &quot;color&quot;: &quot;#D2E3FC&quot;, &quot;startPos&quot;: 44, &quot;endPos&quot;: 77, &quot;beforeText&quot;: &quot;SAFETY DATA SHEET\nSection 1: Identification\n&quot;, &quot;extractionText&quot;: &quot;Product: Simple Wipe Disinfectant&quot;, &quot;afterText&quot;: &quot;\nActive Ingredient: Benzalkonium Chloride (CAS: 8001-54-5)\n\nSection 2: Hazard Identification\nNote: This product is not classified as hazardous accordi&quot;, &quot;attributesHtml&quot;: &quot;&lt;div&gt;&lt;strong&gt;class:&lt;/strong&gt; ChemicalHazard&lt;/div&gt;&lt;div&gt;&lt;strong&gt;attributes:&lt;/strong&gt; {&lt;span class=\&quot;lx-attr-key\&quot;&gt;chemical_name&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Simple Wipe Disinfectant&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;cas_number&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;8001-54-5&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;signal_word&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;None&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;required_ppe&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;safety glasses&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;incompatible_materials&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;bleach, anionic soaps&lt;/span&gt;}&lt;/div&gt;&quot;}];
+        let currentIndex = 0;
+        let isPlaying = false;
+        let animationInterval = null;
+        let animationSpeed = 1.0;
+
+        function updateDisplay() {
+          const extraction = extractions[currentIndex];
+          if (!extraction) return;
+
+          document.getElementById(&#x27;attributesContainer&#x27;).innerHTML = extraction.attributesHtml;
+          document.getElementById(&#x27;entityInfo&#x27;).textContent = (currentIndex + 1) + &#x27;/&#x27; + extractions.length;
+          document.getElementById(&#x27;posInfo&#x27;).textContent = &#x27;[&#x27; + extraction.startPos + &#x27;-&#x27; + extraction.endPos + &#x27;]&#x27;;
+          document.getElementById(&#x27;progressSlider&#x27;).value = currentIndex;
+
+          const playBtn = document.querySelector(&#x27;.lx-control-btn&#x27;);
+          if (playBtn) playBtn.textContent = isPlaying ? &#x27;⏸ Pause&#x27; : &#x27;▶️ Play&#x27;;
+
+          const prevHighlight = document.querySelector(&#x27;.lx-text-window .lx-current-highlight&#x27;);
+          if (prevHighlight) prevHighlight.classList.remove(&#x27;lx-current-highlight&#x27;);
+          const currentSpan = document.querySelector(&#x27;.lx-text-window span[data-idx=&quot;&#x27; + currentIndex + &#x27;&quot;]&#x27;);
+          if (currentSpan) {
+            currentSpan.classList.add(&#x27;lx-current-highlight&#x27;);
+            currentSpan.scrollIntoView({block: &#x27;center&#x27;, behavior: &#x27;smooth&#x27;});
+          }
+        }
+
+        function nextExtraction() {
+          currentIndex = (currentIndex + 1) % extractions.length;
+          updateDisplay();
+        }
+
+        function prevExtraction() {
+          currentIndex = (currentIndex - 1 + extractions.length) % extractions.length;
+          updateDisplay();
+        }
+
+        function jumpToExtraction(index) {
+          currentIndex = parseInt(index);
+          updateDisplay();
+        }
+
+        function playPause() {
+          if (isPlaying) {
+            clearInterval(animationInterval);
+            isPlaying = false;
+          } else {
+            animationInterval = setInterval(nextExtraction, animationSpeed * 1000);
+            isPlaying = true;
+          }
+          updateDisplay();
+        }
+
+        window.playPause = playPause;
+        window.nextExtraction = nextExtraction;
+        window.prevExtraction = prevExtraction;
+        window.jumpToExtraction = jumpToExtraction;
+
+        updateDisplay();
+      })();
+    &lt;/script&gt;" width='100%' height='400px' style='border: 1px solid #ddd; border-radius: 8px;'></iframe></body></html>

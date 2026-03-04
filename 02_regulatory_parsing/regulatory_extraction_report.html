@@ -1,0 +1,236 @@
+<html><body style='font-family: sans-serif; max-width: 900px; margin: auto; padding: 20px;'><h1>LangExtract Regulatory Compliance Parser</h1><h2>Document 1</h2><iframe srcdoc="&lt;style&gt;
+.lx-highlight { position: relative; border-radius:3px; padding:1px 2px;}
+.lx-highlight .lx-tooltip {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+  background: #333;
+  color: #fff;
+  text-align: left;
+  border-radius: 4px;
+  padding: 6px 8px;
+  position: absolute;
+  z-index: 1000;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  max-width: 240px;
+  white-space: normal;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.lx-highlight:hover .lx-tooltip { visibility: visible; opacity:1; }
+.lx-animated-wrapper { max-width: 100%; font-family: Arial, sans-serif; }
+.lx-controls {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 8px;
+  padding: 12px; margin-bottom: 16px;
+}
+.lx-button-row {
+  display: flex; justify-content: center; gap: 8px; margin-bottom: 12px;
+}
+.lx-control-btn {
+  background: #4285f4; color: white; border: none; border-radius: 4px;
+  padding: 8px 16px; cursor: pointer; font-size: 13px; font-weight: 500;
+  transition: background-color 0.2s;
+}
+.lx-control-btn:hover { background: #3367d6; }
+.lx-progress-container {
+  margin-bottom: 8px;
+}
+.lx-progress-slider {
+  width: 100%; margin: 0; appearance: none; height: 6px;
+  background: #ddd; border-radius: 3px; outline: none;
+}
+.lx-progress-slider::-webkit-slider-thumb {
+  appearance: none; width: 18px; height: 18px; background: #4285f4;
+  border-radius: 50%; cursor: pointer;
+}
+.lx-progress-slider::-moz-range-thumb {
+  width: 18px; height: 18px; background: #4285f4; border-radius: 50%;
+  cursor: pointer; border: none;
+}
+.lx-status-text {
+  text-align: center; font-size: 12px; color: #666; margin-top: 4px;
+}
+.lx-text-window {
+  font-family: monospace; white-space: pre-wrap; border: 1px solid #90caf9;
+  padding: 12px; max-height: 260px; overflow-y: auto; margin-bottom: 12px;
+  line-height: 1.6;
+}
+.lx-attributes-panel {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 6px;
+  padding: 8px 10px; margin-top: 8px; font-size: 13px;
+}
+.lx-current-highlight {
+  border-bottom: 4px solid #ff4444;
+  font-weight: bold;
+  animation: lx-pulse 1s ease-in-out;
+}
+@keyframes lx-pulse {
+  0% { text-decoration-color: #ff4444; }
+  50% { text-decoration-color: #ff0000; }
+  100% { text-decoration-color: #ff4444; }
+}
+.lx-legend {
+  font-size: 12px; margin-bottom: 8px;
+  padding-bottom: 8px; border-bottom: 1px solid #e0e0e0;
+}
+.lx-label {
+  display: inline-block;
+  padding: 2px 4px;
+  border-radius: 3px;
+  margin-right: 4px;
+  color: #000;
+}
+.lx-attr-key {
+  font-weight: 600;
+  color: #1565c0;
+  letter-spacing: 0.3px;
+}
+.lx-attr-value {
+  font-weight: 400;
+  opacity: 0.85;
+  letter-spacing: 0.2px;
+}
+
+/* Add optimizations with larger fonts and better readability for GIFs */
+.lx-gif-optimized .lx-text-window { font-size: 16px; line-height: 1.8; }
+.lx-gif-optimized .lx-attributes-panel { font-size: 15px; }
+.lx-gif-optimized .lx-current-highlight { text-decoration-thickness: 4px; }
+&lt;/style&gt;
+    &lt;div class=&quot;lx-animated-wrapper lx-gif-optimized&quot;&gt;
+      &lt;div class=&quot;lx-attributes-panel&quot;&gt;
+        &lt;div class=&quot;lx-legend&quot;&gt;Highlights Legend: &lt;span class=&quot;lx-label&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;Requirement&lt;/span&gt;&lt;/div&gt;
+        &lt;div id=&quot;attributesContainer&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;lx-text-window&quot; id=&quot;textWindow&quot;&gt;
+        1910.212(a)
+Machine guarding-
+1910.212(a)(1)
+Types of guarding. &lt;span class=&quot;lx-highlight lx-current-highlight&quot; data-idx=&quot;0&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;One or more methods of machine guarding shall be provided to protect the operator and other employees in the machine area from hazards such as those created by point of operation, ingoing nip points, rotating parts, flying chips and sparks.&lt;/span&gt; Examples of guarding methods are-barrier guards, two-hand tripping devices, electronic safety devices, etc.
+
+1910.212(a)(2)
+General requirements for machine guards. &lt;span class=&quot;lx-highlight&quot; data-idx=&quot;1&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;Guards shall be affixed to the machine where possible and secured elsewhere if for any reason attachment to the machine is not possible.&lt;/span&gt; &lt;span class=&quot;lx-highlight&quot; data-idx=&quot;2&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;The guard shall be such that it does not offer an accident hazard in itself.&lt;/span&gt;
+
+1910.212(a)(3)
+Point of operation guarding.
+1910.212(a)(3)(i)
+Point of operation is the area on a machine where work is actually performed upon the material being processed.
+
+1910.212(a)(3)(ii)
+&lt;span class=&quot;lx-highlight&quot; data-idx=&quot;3&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;The point of operation of machines whose operation exposes an employee to injury, shall be guarded.&lt;/span&gt; The guarding device shall be in conformity with any appropriate standards therefor, or, in the absence of applicable specific standards, shall be so designed and constructed as to prevent the operator from having any part of his body in the danger zone during the operating cycle.
+
+1910.212(a)(3)(iii)
+&lt;span class=&quot;lx-highlight&quot; data-idx=&quot;4&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;Special handtools for placing and removing material shall be such as to permit easy handling of material without the operator placing a hand in the danger zone.&lt;/span&gt; &lt;span class=&quot;lx-highlight&quot; data-idx=&quot;5&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;Such tools shall not be in lieu of other guarding required by this section, but can only be used to supplement protection provided.&lt;/span&gt;
+
+1910.212(a)(3)(iv)
+The following are some of the machines which usually require point of operation guarding:
+1910.212(a)(3)(iv)(a)
+&lt;span class=&quot;lx-highlight&quot; data-idx=&quot;6&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;Guillotine cutters.&lt;/span&gt;
+1910.212(a)(3)(iv)(b)
+&lt;span class=&quot;lx-highlight&quot; data-idx=&quot;7&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;Shears.&lt;/span&gt;
+1910.212(a)(3)(iv)(c)
+&lt;span class=&quot;lx-highlight&quot; data-idx=&quot;8&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;Alligator shears.&lt;/span&gt;
+1910.212(a)(3)(iv)(d)
+&lt;span class=&quot;lx-highlight&quot; data-idx=&quot;9&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;Power presses.&lt;/span&gt;
+1910.212(a)(3)(iv)(e)
+&lt;span class=&quot;lx-highlight&quot; data-idx=&quot;10&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;Milling machines.&lt;/span&gt;
+1910.212(a)(3)(iv)(f)
+&lt;span class=&quot;lx-highlight&quot; data-idx=&quot;11&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;Power saws.&lt;/span&gt;
+1910.212(a)(3)(iv)(g)
+&lt;span class=&quot;lx-highlight&quot; data-idx=&quot;12&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;Jointers.&lt;/span&gt;
+1910.212(a)(3)(iv)(h)
+Portable power tools.
+1910.212(a)(3)(iv)(i)
+Forming rolls and calenders.
+
+1910.212(a)(4)
+Barrels, containers, and drums. &lt;span class=&quot;lx-highlight&quot; data-idx=&quot;13&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;Revolving drums, barrels, and containers shall be guarded by an enclosure which is interlocked with the drive mechanism, so that the barrel, drum, or container cannot revolve unless the guard enclosure is in place.&lt;/span&gt;
+
+1910.212(a)(5)
+Exposure of blades. &lt;span class=&quot;lx-highlight&quot; data-idx=&quot;14&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;When the periphery of the blades of a fan is less than seven (7) feet above the floor or working level, the blades shall be guarded.&lt;/span&gt; &lt;span class=&quot;lx-highlight&quot; data-idx=&quot;15&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;The guard shall have openings no larger than one-half (1/2) inch.&lt;/span&gt;
+
+1910.212(b)
+Anchoring fixed machinery. &lt;span class=&quot;lx-highlight&quot; data-idx=&quot;16&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;Machines designed for a fixed location shall be securely anchored to prevent walking or moving.&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;lx-controls&quot;&gt;
+        &lt;div class=&quot;lx-button-row&quot;&gt;
+          &lt;button class=&quot;lx-control-btn&quot; onclick=&quot;playPause()&quot;&gt;▶️ Play&lt;/button&gt;
+          &lt;button class=&quot;lx-control-btn&quot; onclick=&quot;prevExtraction()&quot;&gt;⏮ Previous&lt;/button&gt;
+          &lt;button class=&quot;lx-control-btn&quot; onclick=&quot;nextExtraction()&quot;&gt;⏭ Next&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;lx-progress-container&quot;&gt;
+          &lt;input type=&quot;range&quot; id=&quot;progressSlider&quot; class=&quot;lx-progress-slider&quot;
+                 min=&quot;0&quot; max=&quot;16&quot; value=&quot;0&quot;
+                 onchange=&quot;jumpToExtraction(this.value)&quot;&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;lx-status-text&quot;&gt;
+          Entity &lt;span id=&quot;entityInfo&quot;&gt;1/17&lt;/span&gt; |
+          Pos &lt;span id=&quot;posInfo&quot;&gt;[64-304]&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;script&gt;
+      (function() {
+        const extractions = [{&quot;index&quot;: 0, &quot;class&quot;: &quot;Requirement&quot;, &quot;text&quot;: &quot;One or more methods of machine guarding shall be provided to protect the operator and other employees in the machine area from hazards such as those created by point of operation, ingoing nip points, rotating parts, flying chips and sparks.&quot;, &quot;color&quot;: &quot;#D2E3FC&quot;, &quot;startPos&quot;: 64, &quot;endPos&quot;: 304, &quot;beforeText&quot;: &quot;1910.212(a)\nMachine guarding-\n1910.212(a)(1)\nTypes of guarding. &quot;, &quot;extractionText&quot;: &quot;One or more methods of machine guarding shall be provided to protect the operator and other employees in the machine area from hazards such as those created by point of operation, ingoing nip points, rotating parts, flying chips and sparks.&quot;, &quot;afterText&quot;: &quot; Examples of guarding methods are-barrier guards, two-hand tripping devices, electronic safety devices, etc.\n\n1910.212(a)(2)\nGeneral requirements for &quot;, &quot;attributesHtml&quot;: &quot;&lt;div&gt;&lt;strong&gt;class:&lt;/strong&gt; Requirement&lt;/div&gt;&lt;div&gt;&lt;strong&gt;attributes:&lt;/strong&gt; {&lt;span class=\&quot;lx-attr-key\&quot;&gt;reference_clause&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;1910.212(a)(1)&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;machine_type&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;All machines&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;regulatory_requirement&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Provide machine guarding&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;hazards_addressed&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;point of operation, ingoing nip points, rotating parts, flying chips, sparks&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;is_mandatory&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;shall&lt;/span&gt;}&lt;/div&gt;&quot;}, {&quot;index&quot;: 1, &quot;class&quot;: &quot;Requirement&quot;, &quot;text&quot;: &quot;Guards shall be affixed to the machine where possible and secured elsewhere if for any reason attachment to the machine is not possible.&quot;, &quot;color&quot;: &quot;#D2E3FC&quot;, &quot;startPos&quot;: 470, &quot;endPos&quot;: 606, &quot;beforeText&quot;: &quot;rding methods are-barrier guards, two-hand tripping devices, electronic safety devices, etc.\n\n1910.212(a)(2)\nGeneral requirements for machine guards. &quot;, &quot;extractionText&quot;: &quot;Guards shall be affixed to the machine where possible and secured elsewhere if for any reason attachment to the machine is not possible.&quot;, &quot;afterText&quot;: &quot; The guard shall be such that it does not offer an accident hazard in itself.\n\n1910.212(a)(3)\nPoint of operation guarding.\n1910.212(a)(3)(i)\nPoint of &quot;, &quot;attributesHtml&quot;: &quot;&lt;div&gt;&lt;strong&gt;class:&lt;/strong&gt; Requirement&lt;/div&gt;&lt;div&gt;&lt;strong&gt;attributes:&lt;/strong&gt; {&lt;span class=\&quot;lx-attr-key\&quot;&gt;reference_clause&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;1910.212(a)(2)&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;machine_type&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;All machines&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;regulatory_requirement&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Affix guards to the machine or secure elsewhere&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;hazards_addressed&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;is_mandatory&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;shall&lt;/span&gt;}&lt;/div&gt;&quot;}, {&quot;index&quot;: 2, &quot;class&quot;: &quot;Requirement&quot;, &quot;text&quot;: &quot;The guard shall be such that it does not offer an accident hazard in itself.&quot;, &quot;color&quot;: &quot;#D2E3FC&quot;, &quot;startPos&quot;: 607, &quot;endPos&quot;: 683, &quot;beforeText&quot;: &quot;hine guards. Guards shall be affixed to the machine where possible and secured elsewhere if for any reason attachment to the machine is not possible. &quot;, &quot;extractionText&quot;: &quot;The guard shall be such that it does not offer an accident hazard in itself.&quot;, &quot;afterText&quot;: &quot;\n\n1910.212(a)(3)\nPoint of operation guarding.\n1910.212(a)(3)(i)\nPoint of operation is the area on a machine where work is actually performed upon the &quot;, &quot;attributesHtml&quot;: &quot;&lt;div&gt;&lt;strong&gt;class:&lt;/strong&gt; Requirement&lt;/div&gt;&lt;div&gt;&lt;strong&gt;attributes:&lt;/strong&gt; {&lt;span class=\&quot;lx-attr-key\&quot;&gt;reference_clause&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;1910.212(a)(2)&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;machine_type&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;All machines&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;regulatory_requirement&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Ensure guards do not create an accident hazard&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;hazards_addressed&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;accident hazard from guards&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;is_mandatory&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;shall&lt;/span&gt;}&lt;/div&gt;&quot;}, {&quot;index&quot;: 3, &quot;class&quot;: &quot;Requirement&quot;, &quot;text&quot;: &quot;The point of operation of machines whose operation exposes an employee to injury, shall be guarded.&quot;, &quot;color&quot;: &quot;#D2E3FC&quot;, &quot;startPos&quot;: 879, &quot;endPos&quot;: 978, &quot;beforeText&quot;: &quot;1910.212(a)(3)(i)\nPoint of operation is the area on a machine where work is actually performed upon the material being processed.\n\n1910.212(a)(3)(ii)\n&quot;, &quot;extractionText&quot;: &quot;The point of operation of machines whose operation exposes an employee to injury, shall be guarded.&quot;, &quot;afterText&quot;: &quot; The guarding device shall be in conformity with any appropriate standards therefor, or, in the absence of applicable specific standards, shall be so &quot;, &quot;attributesHtml&quot;: &quot;&lt;div&gt;&lt;strong&gt;class:&lt;/strong&gt; Requirement&lt;/div&gt;&lt;div&gt;&lt;strong&gt;attributes:&lt;/strong&gt; {&lt;span class=\&quot;lx-attr-key\&quot;&gt;reference_clause&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;1910.212(a)(3)(ii)&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;machine_type&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Machines exposing employees to injury at point of operation&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;regulatory_requirement&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Guard the point of operation&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;hazards_addressed&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;point of operation exposure&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;is_mandatory&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;shall&lt;/span&gt;}&lt;/div&gt;&quot;}, {&quot;index&quot;: 4, &quot;class&quot;: &quot;Requirement&quot;, &quot;text&quot;: &quot;Special handtools for placing and removing material shall be such as to permit easy handling of material without the operator placing a hand in the danger zone.&quot;, &quot;color&quot;: &quot;#D2E3FC&quot;, &quot;startPos&quot;: 1281, &quot;endPos&quot;: 1441, &quot;beforeText&quot;: &quot;igned and constructed as to prevent the operator from having any part of his body in the danger zone during the operating cycle.\n\n1910.212(a)(3)(iii)\n&quot;, &quot;extractionText&quot;: &quot;Special handtools for placing and removing material shall be such as to permit easy handling of material without the operator placing a hand in the danger zone.&quot;, &quot;afterText&quot;: &quot; Such tools shall not be in lieu of other guarding required by this section, but can only be used to supplement protection provided.\n\n1910.212(a)(3)(i&quot;, &quot;attributesHtml&quot;: &quot;&lt;div&gt;&lt;strong&gt;class:&lt;/strong&gt; Requirement&lt;/div&gt;&lt;div&gt;&lt;strong&gt;attributes:&lt;/strong&gt; {&lt;span class=\&quot;lx-attr-key\&quot;&gt;reference_clause&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;1910.212(a)(3)(iii)&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;machine_type&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Machines with danger zones for material handling&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;regulatory_requirement&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Use special handtools for material placement/removal to keep operator&amp;#x27;s hand out of danger zone&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;hazards_addressed&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;operator placing hand in danger zone&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;is_mandatory&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;shall&lt;/span&gt;}&lt;/div&gt;&quot;}, {&quot;index&quot;: 5, &quot;class&quot;: &quot;Requirement&quot;, &quot;text&quot;: &quot;Such tools shall not be in lieu of other guarding required by this section, but can only be used to supplement protection provided.&quot;, &quot;color&quot;: &quot;#D2E3FC&quot;, &quot;startPos&quot;: 1442, &quot;endPos&quot;: 1573, &quot;beforeText&quot;: &quot;dtools for placing and removing material shall be such as to permit easy handling of material without the operator placing a hand in the danger zone. &quot;, &quot;extractionText&quot;: &quot;Such tools shall not be in lieu of other guarding required by this section, but can only be used to supplement protection provided.&quot;, &quot;afterText&quot;: &quot;\n\n1910.212(a)(3)(iv)\nThe following are some of the machines which usually require point of operation guarding:\n1910.212(a)(3)(iv)(a)\nGuillotine cutter&quot;, &quot;attributesHtml&quot;: &quot;&lt;div&gt;&lt;strong&gt;class:&lt;/strong&gt; Requirement&lt;/div&gt;&lt;div&gt;&lt;strong&gt;attributes:&lt;/strong&gt; {&lt;span class=\&quot;lx-attr-key\&quot;&gt;reference_clause&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;1910.212(a)(3)(iii)&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;machine_type&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;All machines requiring guarding&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;regulatory_requirement&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Handtools supplement, not replace, required guarding&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;hazards_addressed&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;lack of guarding&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;is_mandatory&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;shall&lt;/span&gt;}&lt;/div&gt;&quot;}, {&quot;index&quot;: 6, &quot;class&quot;: &quot;Requirement&quot;, &quot;text&quot;: &quot;Guillotine cutters.&quot;, &quot;color&quot;: &quot;#D2E3FC&quot;, &quot;startPos&quot;: 1706, &quot;endPos&quot;: 1725, &quot;beforeText&quot;: &quot;tection provided.\n\n1910.212(a)(3)(iv)\nThe following are some of the machines which usually require point of operation guarding:\n1910.212(a)(3)(iv)(a)\n&quot;, &quot;extractionText&quot;: &quot;Guillotine cutters.&quot;, &quot;afterText&quot;: &quot;\n1910.212(a)(3)(iv)(b)\nShears.\n1910.212(a)(3)(iv)(c)\nAlligator shears.\n1910.212(a)(3)(iv)(d)\nPower presses.\n1910.212(a)(3)(iv)(e)\nMilling machines.\n19&quot;, &quot;attributesHtml&quot;: &quot;&lt;div&gt;&lt;strong&gt;class:&lt;/strong&gt; Requirement&lt;/div&gt;&lt;div&gt;&lt;strong&gt;attributes:&lt;/strong&gt; {&lt;span class=\&quot;lx-attr-key\&quot;&gt;reference_clause&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;1910.212(a)(3)(iv)(a)&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;machine_type&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Guillotine cutters&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;regulatory_requirement&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Point of operation guarding&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;hazards_addressed&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;point of operation exposure&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;is_mandatory&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;shall&lt;/span&gt;}&lt;/div&gt;&quot;}, {&quot;index&quot;: 7, &quot;class&quot;: &quot;Requirement&quot;, &quot;text&quot;: &quot;Shears.&quot;, &quot;color&quot;: &quot;#D2E3FC&quot;, &quot;startPos&quot;: 1748, &quot;endPos&quot;: 1755, &quot;beforeText&quot;: &quot;following are some of the machines which usually require point of operation guarding:\n1910.212(a)(3)(iv)(a)\nGuillotine cutters.\n1910.212(a)(3)(iv)(b)\n&quot;, &quot;extractionText&quot;: &quot;Shears.&quot;, &quot;afterText&quot;: &quot;\n1910.212(a)(3)(iv)(c)\nAlligator shears.\n1910.212(a)(3)(iv)(d)\nPower presses.\n1910.212(a)(3)(iv)(e)\nMilling machines.\n1910.212(a)(3)(iv)(f)\nPower saws&quot;, &quot;attributesHtml&quot;: &quot;&lt;div&gt;&lt;strong&gt;class:&lt;/strong&gt; Requirement&lt;/div&gt;&lt;div&gt;&lt;strong&gt;attributes:&lt;/strong&gt; {&lt;span class=\&quot;lx-attr-key\&quot;&gt;reference_clause&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;1910.212(a)(3)(iv)(b)&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;machine_type&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Shears&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;regulatory_requirement&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Point of operation guarding&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;hazards_addressed&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;point of operation exposure&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;is_mandatory&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;shall&lt;/span&gt;}&lt;/div&gt;&quot;}, {&quot;index&quot;: 8, &quot;class&quot;: &quot;Requirement&quot;, &quot;text&quot;: &quot;Alligator shears.&quot;, &quot;color&quot;: &quot;#D2E3FC&quot;, &quot;startPos&quot;: 1778, &quot;endPos&quot;: 1795, &quot;beforeText&quot;: &quot;ines which usually require point of operation guarding:\n1910.212(a)(3)(iv)(a)\nGuillotine cutters.\n1910.212(a)(3)(iv)(b)\nShears.\n1910.212(a)(3)(iv)(c)\n&quot;, &quot;extractionText&quot;: &quot;Alligator shears.&quot;, &quot;afterText&quot;: &quot;\n1910.212(a)(3)(iv)(d)\nPower presses.\n1910.212(a)(3)(iv)(e)\nMilling machines.\n1910.212(a)(3)(iv)(f)\nPower saws.\n1910.212(a)(3)(iv)(g)\nJointers.\n1910.2&quot;, &quot;attributesHtml&quot;: &quot;&lt;div&gt;&lt;strong&gt;class:&lt;/strong&gt; Requirement&lt;/div&gt;&lt;div&gt;&lt;strong&gt;attributes:&lt;/strong&gt; {&lt;span class=\&quot;lx-attr-key\&quot;&gt;reference_clause&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;1910.212(a)(3)(iv)(c)&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;machine_type&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Alligator shears&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;regulatory_requirement&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Point of operation guarding&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;hazards_addressed&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;point of operation exposure&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;is_mandatory&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;shall&lt;/span&gt;}&lt;/div&gt;&quot;}, {&quot;index&quot;: 9, &quot;class&quot;: &quot;Requirement&quot;, &quot;text&quot;: &quot;Power presses.&quot;, &quot;color&quot;: &quot;#D2E3FC&quot;, &quot;startPos&quot;: 1818, &quot;endPos&quot;: 1832, &quot;beforeText&quot;: &quot;ation guarding:\n1910.212(a)(3)(iv)(a)\nGuillotine cutters.\n1910.212(a)(3)(iv)(b)\nShears.\n1910.212(a)(3)(iv)(c)\nAlligator shears.\n1910.212(a)(3)(iv)(d)\n&quot;, &quot;extractionText&quot;: &quot;Power presses.&quot;, &quot;afterText&quot;: &quot;\n1910.212(a)(3)(iv)(e)\nMilling machines.\n1910.212(a)(3)(iv)(f)\nPower saws.\n1910.212(a)(3)(iv)(g)\nJointers.\n1910.212(a)(3)(iv)(h)\nPortable power tools.&quot;, &quot;attributesHtml&quot;: &quot;&lt;div&gt;&lt;strong&gt;class:&lt;/strong&gt; Requirement&lt;/div&gt;&lt;div&gt;&lt;strong&gt;attributes:&lt;/strong&gt; {&lt;span class=\&quot;lx-attr-key\&quot;&gt;reference_clause&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;1910.212(a)(3)(iv)(d)&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;machine_type&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Power presses&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;regulatory_requirement&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Point of operation guarding&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;hazards_addressed&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;point of operation exposure&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;is_mandatory&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;shall&lt;/span&gt;}&lt;/div&gt;&quot;}, {&quot;index&quot;: 10, &quot;class&quot;: &quot;Requirement&quot;, &quot;text&quot;: &quot;Milling machines.&quot;, &quot;color&quot;: &quot;#D2E3FC&quot;, &quot;startPos&quot;: 1855, &quot;endPos&quot;: 1872, &quot;beforeText&quot;: &quot;\nGuillotine cutters.\n1910.212(a)(3)(iv)(b)\nShears.\n1910.212(a)(3)(iv)(c)\nAlligator shears.\n1910.212(a)(3)(iv)(d)\nPower presses.\n1910.212(a)(3)(iv)(e)\n&quot;, &quot;extractionText&quot;: &quot;Milling machines.&quot;, &quot;afterText&quot;: &quot;\n1910.212(a)(3)(iv)(f)\nPower saws.\n1910.212(a)(3)(iv)(g)\nJointers.\n1910.212(a)(3)(iv)(h)\nPortable power tools.\n1910.212(a)(3)(iv)(i)\nForming rolls and&quot;, &quot;attributesHtml&quot;: &quot;&lt;div&gt;&lt;strong&gt;class:&lt;/strong&gt; Requirement&lt;/div&gt;&lt;div&gt;&lt;strong&gt;attributes:&lt;/strong&gt; {&lt;span class=\&quot;lx-attr-key\&quot;&gt;reference_clause&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;1910.212(a)(3)(iv)(e)&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;machine_type&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Milling machines&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;regulatory_requirement&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Point of operation guarding&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;hazards_addressed&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;point of operation exposure&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;is_mandatory&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;shall&lt;/span&gt;}&lt;/div&gt;&quot;}, {&quot;index&quot;: 11, &quot;class&quot;: &quot;Requirement&quot;, &quot;text&quot;: &quot;Power saws.&quot;, &quot;color&quot;: &quot;#D2E3FC&quot;, &quot;startPos&quot;: 1895, &quot;endPos&quot;: 1906, &quot;beforeText&quot;: &quot;b)\nShears.\n1910.212(a)(3)(iv)(c)\nAlligator shears.\n1910.212(a)(3)(iv)(d)\nPower presses.\n1910.212(a)(3)(iv)(e)\nMilling machines.\n1910.212(a)(3)(iv)(f)\n&quot;, &quot;extractionText&quot;: &quot;Power saws.&quot;, &quot;afterText&quot;: &quot;\n1910.212(a)(3)(iv)(g)\nJointers.\n1910.212(a)(3)(iv)(h)\nPortable power tools.\n1910.212(a)(3)(iv)(i)\nForming rolls and calenders.\n\n1910.212(a)(4)\nBarrel&quot;, &quot;attributesHtml&quot;: &quot;&lt;div&gt;&lt;strong&gt;class:&lt;/strong&gt; Requirement&lt;/div&gt;&lt;div&gt;&lt;strong&gt;attributes:&lt;/strong&gt; {&lt;span class=\&quot;lx-attr-key\&quot;&gt;reference_clause&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;1910.212(a)(3)(iv)(f)&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;machine_type&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Power saws&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;regulatory_requirement&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Point of operation guarding&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;hazards_addressed&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;point of operation exposure&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;is_mandatory&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;shall&lt;/span&gt;}&lt;/div&gt;&quot;}, {&quot;index&quot;: 12, &quot;class&quot;: &quot;Requirement&quot;, &quot;text&quot;: &quot;Jointers.&quot;, &quot;color&quot;: &quot;#D2E3FC&quot;, &quot;startPos&quot;: 1929, &quot;endPos&quot;: 1938, &quot;beforeText&quot;: &quot;lligator shears.\n1910.212(a)(3)(iv)(d)\nPower presses.\n1910.212(a)(3)(iv)(e)\nMilling machines.\n1910.212(a)(3)(iv)(f)\nPower saws.\n1910.212(a)(3)(iv)(g)\n&quot;, &quot;extractionText&quot;: &quot;Jointers.&quot;, &quot;afterText&quot;: &quot;\n1910.212(a)(3)(iv)(h)\nPortable power tools.\n1910.212(a)(3)(iv)(i)\nForming rolls and calenders.\n\n1910.212(a)(4)\nBarrels, containers, and drums. Revolv&quot;, &quot;attributesHtml&quot;: &quot;&lt;div&gt;&lt;strong&gt;class:&lt;/strong&gt; Requirement&lt;/div&gt;&lt;div&gt;&lt;strong&gt;attributes:&lt;/strong&gt; {&lt;span class=\&quot;lx-attr-key\&quot;&gt;reference_clause&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;1910.212(a)(3)(iv)(g)&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;machine_type&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Jointers&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;regulatory_requirement&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Point of operation guarding&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;hazards_addressed&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;point of operation exposure&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;is_mandatory&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;shall&lt;/span&gt;}&lt;/div&gt;&quot;}, {&quot;index&quot;: 13, &quot;class&quot;: &quot;Requirement&quot;, &quot;text&quot;: &quot;Revolving drums, barrels, and containers shall be guarded by an enclosure which is interlocked with the drive mechanism, so that the barrel, drum, or container cannot revolve unless the guard enclosure is in place.&quot;, &quot;color&quot;: &quot;#D2E3FC&quot;, &quot;startPos&quot;: 2082, &quot;endPos&quot;: 2296, &quot;beforeText&quot;: &quot;nters.\n1910.212(a)(3)(iv)(h)\nPortable power tools.\n1910.212(a)(3)(iv)(i)\nForming rolls and calenders.\n\n1910.212(a)(4)\nBarrels, containers, and drums. &quot;, &quot;extractionText&quot;: &quot;Revolving drums, barrels, and containers shall be guarded by an enclosure which is interlocked with the drive mechanism, so that the barrel, drum, or container cannot revolve unless the guard enclosure is in place.&quot;, &quot;afterText&quot;: &quot;\n\n1910.212(a)(5)\nExposure of blades. When the periphery of the blades of a fan is less than seven (7) feet above the floor or working level, the blade&quot;, &quot;attributesHtml&quot;: &quot;&lt;div&gt;&lt;strong&gt;class:&lt;/strong&gt; Requirement&lt;/div&gt;&lt;div&gt;&lt;strong&gt;attributes:&lt;/strong&gt; {&lt;span class=\&quot;lx-attr-key\&quot;&gt;reference_clause&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;1910.212(a)(4)&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;machine_type&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Barrels, containers, and drums&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;regulatory_requirement&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Guard revolving drums, barrels, and containers with an interlocked enclosure&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;hazards_addressed&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;rotating parts&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;is_mandatory&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;shall&lt;/span&gt;}&lt;/div&gt;&quot;}, {&quot;index&quot;: 14, &quot;class&quot;: &quot;Requirement&quot;, &quot;text&quot;: &quot;When the periphery of the blades of a fan is less than seven (7) feet above the floor or working level, the blades shall be guarded.&quot;, &quot;color&quot;: &quot;#D2E3FC&quot;, &quot;startPos&quot;: 2333, &quot;endPos&quot;: 2465, &quot;beforeText&quot;: &quot;he drive mechanism, so that the barrel, drum, or container cannot revolve unless the guard enclosure is in place.\n\n1910.212(a)(5)\nExposure of blades. &quot;, &quot;extractionText&quot;: &quot;When the periphery of the blades of a fan is less than seven (7) feet above the floor or working level, the blades shall be guarded.&quot;, &quot;afterText&quot;: &quot; The guard shall have openings no larger than one-half (1/2) inch.\n\n1910.212(b)\nAnchoring fixed machinery. Machines designed for a fixed location shal&quot;, &quot;attributesHtml&quot;: &quot;&lt;div&gt;&lt;strong&gt;class:&lt;/strong&gt; Requirement&lt;/div&gt;&lt;div&gt;&lt;strong&gt;attributes:&lt;/strong&gt; {&lt;span class=\&quot;lx-attr-key\&quot;&gt;reference_clause&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;1910.212(a)(5)&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;machine_type&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Fans&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;regulatory_requirement&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Guard fan blades when less than seven feet above floor or working level&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;hazards_addressed&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;rotating parts&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;is_mandatory&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;shall&lt;/span&gt;}&lt;/div&gt;&quot;}, {&quot;index&quot;: 15, &quot;class&quot;: &quot;Requirement&quot;, &quot;text&quot;: &quot;The guard shall have openings no larger than one-half (1/2) inch.&quot;, &quot;color&quot;: &quot;#D2E3FC&quot;, &quot;startPos&quot;: 2466, &quot;endPos&quot;: 2531, &quot;beforeText&quot;: &quot;osure of blades. When the periphery of the blades of a fan is less than seven (7) feet above the floor or working level, the blades shall be guarded. &quot;, &quot;extractionText&quot;: &quot;The guard shall have openings no larger than one-half (1/2) inch.&quot;, &quot;afterText&quot;: &quot;\n\n1910.212(b)\nAnchoring fixed machinery. Machines designed for a fixed location shall be securely anchored to prevent walking or moving.&quot;, &quot;attributesHtml&quot;: &quot;&lt;div&gt;&lt;strong&gt;class:&lt;/strong&gt; Requirement&lt;/div&gt;&lt;div&gt;&lt;strong&gt;attributes:&lt;/strong&gt; {&lt;span class=\&quot;lx-attr-key\&quot;&gt;reference_clause&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;1910.212(a)(5)&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;machine_type&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Fans&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;regulatory_requirement&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Ensure fan guard openings are no larger than 1/2 inch&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;hazards_addressed&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;rotating parts&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;is_mandatory&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;shall&lt;/span&gt;}&lt;/div&gt;&quot;}, {&quot;index&quot;: 16, &quot;class&quot;: &quot;Requirement&quot;, &quot;text&quot;: &quot;Machines designed for a fixed location shall be securely anchored to prevent walking or moving.&quot;, &quot;color&quot;: &quot;#D2E3FC&quot;, &quot;startPos&quot;: 2572, &quot;endPos&quot;: 2667, &quot;beforeText&quot;: &quot;working level, the blades shall be guarded. The guard shall have openings no larger than one-half (1/2) inch.\n\n1910.212(b)\nAnchoring fixed machinery. &quot;, &quot;extractionText&quot;: &quot;Machines designed for a fixed location shall be securely anchored to prevent walking or moving.&quot;, &quot;afterText&quot;: &quot;&quot;, &quot;attributesHtml&quot;: &quot;&lt;div&gt;&lt;strong&gt;class:&lt;/strong&gt; Requirement&lt;/div&gt;&lt;div&gt;&lt;strong&gt;attributes:&lt;/strong&gt; {&lt;span class=\&quot;lx-attr-key\&quot;&gt;reference_clause&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;1910.212(b)&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;machine_type&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Fixed machinery&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;regulatory_requirement&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Securely anchor fixed machinery to prevent walking or moving&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;hazards_addressed&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;machine movement&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;is_mandatory&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;shall&lt;/span&gt;}&lt;/div&gt;&quot;}];
+        let currentIndex = 0;
+        let isPlaying = false;
+        let animationInterval = null;
+        let animationSpeed = 1.0;
+
+        function updateDisplay() {
+          const extraction = extractions[currentIndex];
+          if (!extraction) return;
+
+          document.getElementById(&#x27;attributesContainer&#x27;).innerHTML = extraction.attributesHtml;
+          document.getElementById(&#x27;entityInfo&#x27;).textContent = (currentIndex + 1) + &#x27;/&#x27; + extractions.length;
+          document.getElementById(&#x27;posInfo&#x27;).textContent = &#x27;[&#x27; + extraction.startPos + &#x27;-&#x27; + extraction.endPos + &#x27;]&#x27;;
+          document.getElementById(&#x27;progressSlider&#x27;).value = currentIndex;
+
+          const playBtn = document.querySelector(&#x27;.lx-control-btn&#x27;);
+          if (playBtn) playBtn.textContent = isPlaying ? &#x27;⏸ Pause&#x27; : &#x27;▶️ Play&#x27;;
+
+          const prevHighlight = document.querySelector(&#x27;.lx-text-window .lx-current-highlight&#x27;);
+          if (prevHighlight) prevHighlight.classList.remove(&#x27;lx-current-highlight&#x27;);
+          const currentSpan = document.querySelector(&#x27;.lx-text-window span[data-idx=&quot;&#x27; + currentIndex + &#x27;&quot;]&#x27;);
+          if (currentSpan) {
+            currentSpan.classList.add(&#x27;lx-current-highlight&#x27;);
+            currentSpan.scrollIntoView({block: &#x27;center&#x27;, behavior: &#x27;smooth&#x27;});
+          }
+        }
+
+        function nextExtraction() {
+          currentIndex = (currentIndex + 1) % extractions.length;
+          updateDisplay();
+        }
+
+        function prevExtraction() {
+          currentIndex = (currentIndex - 1 + extractions.length) % extractions.length;
+          updateDisplay();
+        }
+
+        function jumpToExtraction(index) {
+          currentIndex = parseInt(index);
+          updateDisplay();
+        }
+
+        function playPause() {
+          if (isPlaying) {
+            clearInterval(animationInterval);
+            isPlaying = false;
+          } else {
+            animationInterval = setInterval(nextExtraction, animationSpeed * 1000);
+            isPlaying = true;
+          }
+          updateDisplay();
+        }
+
+        window.playPause = playPause;
+        window.nextExtraction = nextExtraction;
+        window.prevExtraction = prevExtraction;
+        window.jumpToExtraction = jumpToExtraction;
+
+        updateDisplay();
+      })();
+    &lt;/script&gt;" width='100%' height='600px' style='border: 1px solid #ddd; border-radius: 8px;'></iframe><hr style='margin: 40px 0; border: 0; border-top: 1px solid #ccc;'></body></html>

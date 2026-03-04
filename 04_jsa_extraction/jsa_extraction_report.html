@@ -1,0 +1,379 @@
+<html><body style='font-family: sans-serif; max-width: 900px; margin: auto; padding: 20px;'><h1>LangExtract JSA/SOP Parser Prototype</h1><p>This prototype demonstrates relational extraction: turning a messy narrative paragraph into a structured sequence of Job Steps with mapped hazards and controls.</p><h2>SOP Document 1</h2><iframe srcdoc="&lt;style&gt;
+.lx-highlight { position: relative; border-radius:3px; padding:1px 2px;}
+.lx-highlight .lx-tooltip {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+  background: #333;
+  color: #fff;
+  text-align: left;
+  border-radius: 4px;
+  padding: 6px 8px;
+  position: absolute;
+  z-index: 1000;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  max-width: 240px;
+  white-space: normal;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.lx-highlight:hover .lx-tooltip { visibility: visible; opacity:1; }
+.lx-animated-wrapper { max-width: 100%; font-family: Arial, sans-serif; }
+.lx-controls {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 8px;
+  padding: 12px; margin-bottom: 16px;
+}
+.lx-button-row {
+  display: flex; justify-content: center; gap: 8px; margin-bottom: 12px;
+}
+.lx-control-btn {
+  background: #4285f4; color: white; border: none; border-radius: 4px;
+  padding: 8px 16px; cursor: pointer; font-size: 13px; font-weight: 500;
+  transition: background-color 0.2s;
+}
+.lx-control-btn:hover { background: #3367d6; }
+.lx-progress-container {
+  margin-bottom: 8px;
+}
+.lx-progress-slider {
+  width: 100%; margin: 0; appearance: none; height: 6px;
+  background: #ddd; border-radius: 3px; outline: none;
+}
+.lx-progress-slider::-webkit-slider-thumb {
+  appearance: none; width: 18px; height: 18px; background: #4285f4;
+  border-radius: 50%; cursor: pointer;
+}
+.lx-progress-slider::-moz-range-thumb {
+  width: 18px; height: 18px; background: #4285f4; border-radius: 50%;
+  cursor: pointer; border: none;
+}
+.lx-status-text {
+  text-align: center; font-size: 12px; color: #666; margin-top: 4px;
+}
+.lx-text-window {
+  font-family: monospace; white-space: pre-wrap; border: 1px solid #90caf9;
+  padding: 12px; max-height: 260px; overflow-y: auto; margin-bottom: 12px;
+  line-height: 1.6;
+}
+.lx-attributes-panel {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 6px;
+  padding: 8px 10px; margin-top: 8px; font-size: 13px;
+}
+.lx-current-highlight {
+  border-bottom: 4px solid #ff4444;
+  font-weight: bold;
+  animation: lx-pulse 1s ease-in-out;
+}
+@keyframes lx-pulse {
+  0% { text-decoration-color: #ff4444; }
+  50% { text-decoration-color: #ff0000; }
+  100% { text-decoration-color: #ff4444; }
+}
+.lx-legend {
+  font-size: 12px; margin-bottom: 8px;
+  padding-bottom: 8px; border-bottom: 1px solid #e0e0e0;
+}
+.lx-label {
+  display: inline-block;
+  padding: 2px 4px;
+  border-radius: 3px;
+  margin-right: 4px;
+  color: #000;
+}
+.lx-attr-key {
+  font-weight: 600;
+  color: #1565c0;
+  letter-spacing: 0.3px;
+}
+.lx-attr-value {
+  font-weight: 400;
+  opacity: 0.85;
+  letter-spacing: 0.2px;
+}
+
+/* Add optimizations with larger fonts and better readability for GIFs */
+.lx-gif-optimized .lx-text-window { font-size: 16px; line-height: 1.8; }
+.lx-gif-optimized .lx-attributes-panel { font-size: 15px; }
+.lx-gif-optimized .lx-current-highlight { text-decoration-thickness: 4px; }
+&lt;/style&gt;
+    &lt;div class=&quot;lx-animated-wrapper lx-gif-optimized&quot;&gt;
+      &lt;div class=&quot;lx-attributes-panel&quot;&gt;
+        &lt;div class=&quot;lx-legend&quot;&gt;Highlights Legend: &lt;span class=&quot;lx-label&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;JobStep&lt;/span&gt;&lt;/div&gt;
+        &lt;div id=&quot;attributesContainer&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;lx-text-window&quot; id=&quot;textWindow&quot;&gt;
+        SOP: High-Pressure Hose Replacement
+&lt;span class=&quot;lx-highlight lx-current-highlight&quot; data-idx=&quot;0&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;First, the operator must shut off the main water valve and tag it out to prevent accidental pressurization. Failure to do this could result in a high-pressure water injection injury.&lt;/span&gt; &lt;span class=&quot;lx-highlight&quot; data-idx=&quot;1&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;Once secured, use a crescent wrench to loosen the hose fittings. Watch out for residual water spray which may contain chemical irritants; safety goggles and chemical-resistant gloves are required for this step.&lt;/span&gt; &lt;span class=&quot;lx-highlight&quot; data-idx=&quot;2&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;After the old hose is removed, inspect the O-rings on the new hose for cracks.&lt;/span&gt; &lt;span class=&quot;lx-highlight&quot; data-idx=&quot;3&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;Finally, attach the new hose and hand-tighten, then use the wrench to secure it, being careful not to pinch fingers between the wrench and the machine casing.&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;lx-controls&quot;&gt;
+        &lt;div class=&quot;lx-button-row&quot;&gt;
+          &lt;button class=&quot;lx-control-btn&quot; onclick=&quot;playPause()&quot;&gt;▶️ Play&lt;/button&gt;
+          &lt;button class=&quot;lx-control-btn&quot; onclick=&quot;prevExtraction()&quot;&gt;⏮ Previous&lt;/button&gt;
+          &lt;button class=&quot;lx-control-btn&quot; onclick=&quot;nextExtraction()&quot;&gt;⏭ Next&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;lx-progress-container&quot;&gt;
+          &lt;input type=&quot;range&quot; id=&quot;progressSlider&quot; class=&quot;lx-progress-slider&quot;
+                 min=&quot;0&quot; max=&quot;3&quot; value=&quot;0&quot;
+                 onchange=&quot;jumpToExtraction(this.value)&quot;&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;lx-status-text&quot;&gt;
+          Entity &lt;span id=&quot;entityInfo&quot;&gt;1/4&lt;/span&gt; |
+          Pos &lt;span id=&quot;posInfo&quot;&gt;[36-218]&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;script&gt;
+      (function() {
+        const extractions = [{&quot;index&quot;: 0, &quot;class&quot;: &quot;JobStep&quot;, &quot;text&quot;: &quot;First, the operator must shut off the main water valve and tag it out to prevent accidental pressurization. Failure to do this could result in a high-pressure water injection injury.&quot;, &quot;color&quot;: &quot;#D2E3FC&quot;, &quot;startPos&quot;: 36, &quot;endPos&quot;: 218, &quot;beforeText&quot;: &quot;SOP: High-Pressure Hose Replacement\n&quot;, &quot;extractionText&quot;: &quot;First, the operator must shut off the main water valve and tag it out to prevent accidental pressurization. Failure to do this could result in a high-pressure water injection injury.&quot;, &quot;afterText&quot;: &quot; Once secured, use a crescent wrench to loosen the hose fittings. Watch out for residual water spray which may contain chemical irritants; safety gogg&quot;, &quot;attributesHtml&quot;: &quot;&lt;div&gt;&lt;strong&gt;class:&lt;/strong&gt; JobStep&lt;/div&gt;&lt;div&gt;&lt;strong&gt;attributes:&lt;/strong&gt; {&lt;span class=\&quot;lx-attr-key\&quot;&gt;step_number&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;1&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;action_description&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Shut off the main water valve and tag it out.&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;associated_hazards&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Accidental pressurization, High-pressure water injection injury&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;required_controls&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Tag out the valve&lt;/span&gt;}&lt;/div&gt;&quot;}, {&quot;index&quot;: 1, &quot;class&quot;: &quot;JobStep&quot;, &quot;text&quot;: &quot;Once secured, use a crescent wrench to loosen the hose fittings. Watch out for residual water spray which may contain chemical irritants; safety goggles and chemical-resistant gloves are required for this step.&quot;, &quot;color&quot;: &quot;#D2E3FC&quot;, &quot;startPos&quot;: 219, &quot;endPos&quot;: 429, &quot;beforeText&quot;: &quot; the main water valve and tag it out to prevent accidental pressurization. Failure to do this could result in a high-pressure water injection injury. &quot;, &quot;extractionText&quot;: &quot;Once secured, use a crescent wrench to loosen the hose fittings. Watch out for residual water spray which may contain chemical irritants; safety goggles and chemical-resistant gloves are required for this step.&quot;, &quot;afterText&quot;: &quot; After the old hose is removed, inspect the O-rings on the new hose for cracks. Finally, attach the new hose and hand-tighten, then use the wrench to &quot;, &quot;attributesHtml&quot;: &quot;&lt;div&gt;&lt;strong&gt;class:&lt;/strong&gt; JobStep&lt;/div&gt;&lt;div&gt;&lt;strong&gt;attributes:&lt;/strong&gt; {&lt;span class=\&quot;lx-attr-key\&quot;&gt;step_number&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;2&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;action_description&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Use a crescent wrench to loosen the hose fittings.&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;associated_hazards&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Residual water spray, Chemical irritants&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;required_controls&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Wear safety goggles, Wear chemical-resistant gloves&lt;/span&gt;}&lt;/div&gt;&quot;}, {&quot;index&quot;: 2, &quot;class&quot;: &quot;JobStep&quot;, &quot;text&quot;: &quot;After the old hose is removed, inspect the O-rings on the new hose for cracks.&quot;, &quot;color&quot;: &quot;#D2E3FC&quot;, &quot;startPos&quot;: 430, &quot;endPos&quot;: 508, &quot;beforeText&quot;: &quot;gs. Watch out for residual water spray which may contain chemical irritants; safety goggles and chemical-resistant gloves are required for this step. &quot;, &quot;extractionText&quot;: &quot;After the old hose is removed, inspect the O-rings on the new hose for cracks.&quot;, &quot;afterText&quot;: &quot; Finally, attach the new hose and hand-tighten, then use the wrench to secure it, being careful not to pinch fingers between the wrench and the machin&quot;, &quot;attributesHtml&quot;: &quot;&lt;div&gt;&lt;strong&gt;class:&lt;/strong&gt; JobStep&lt;/div&gt;&lt;div&gt;&lt;strong&gt;attributes:&lt;/strong&gt; {&lt;span class=\&quot;lx-attr-key\&quot;&gt;step_number&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;3&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;action_description&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Inspect the O-rings on the new hose for cracks.&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;associated_hazards&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;required_controls&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;&lt;/span&gt;}&lt;/div&gt;&quot;}, {&quot;index&quot;: 3, &quot;class&quot;: &quot;JobStep&quot;, &quot;text&quot;: &quot;Finally, attach the new hose and hand-tighten, then use the wrench to secure it, being careful not to pinch fingers between the wrench and the machine casing.&quot;, &quot;color&quot;: &quot;#D2E3FC&quot;, &quot;startPos&quot;: 509, &quot;endPos&quot;: 667, &quot;beforeText&quot;: &quot;fety goggles and chemical-resistant gloves are required for this step. After the old hose is removed, inspect the O-rings on the new hose for cracks. &quot;, &quot;extractionText&quot;: &quot;Finally, attach the new hose and hand-tighten, then use the wrench to secure it, being careful not to pinch fingers between the wrench and the machine casing.&quot;, &quot;afterText&quot;: &quot;&quot;, &quot;attributesHtml&quot;: &quot;&lt;div&gt;&lt;strong&gt;class:&lt;/strong&gt; JobStep&lt;/div&gt;&lt;div&gt;&lt;strong&gt;attributes:&lt;/strong&gt; {&lt;span class=\&quot;lx-attr-key\&quot;&gt;step_number&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;4&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;action_description&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Attach and secure the new hose.&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;associated_hazards&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Pinching fingers&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;required_controls&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Hand-tighten first, Use wrench to secure, Be careful not to pinch fingers&lt;/span&gt;}&lt;/div&gt;&quot;}];
+        let currentIndex = 0;
+        let isPlaying = false;
+        let animationInterval = null;
+        let animationSpeed = 1.0;
+
+        function updateDisplay() {
+          const extraction = extractions[currentIndex];
+          if (!extraction) return;
+
+          document.getElementById(&#x27;attributesContainer&#x27;).innerHTML = extraction.attributesHtml;
+          document.getElementById(&#x27;entityInfo&#x27;).textContent = (currentIndex + 1) + &#x27;/&#x27; + extractions.length;
+          document.getElementById(&#x27;posInfo&#x27;).textContent = &#x27;[&#x27; + extraction.startPos + &#x27;-&#x27; + extraction.endPos + &#x27;]&#x27;;
+          document.getElementById(&#x27;progressSlider&#x27;).value = currentIndex;
+
+          const playBtn = document.querySelector(&#x27;.lx-control-btn&#x27;);
+          if (playBtn) playBtn.textContent = isPlaying ? &#x27;⏸ Pause&#x27; : &#x27;▶️ Play&#x27;;
+
+          const prevHighlight = document.querySelector(&#x27;.lx-text-window .lx-current-highlight&#x27;);
+          if (prevHighlight) prevHighlight.classList.remove(&#x27;lx-current-highlight&#x27;);
+          const currentSpan = document.querySelector(&#x27;.lx-text-window span[data-idx=&quot;&#x27; + currentIndex + &#x27;&quot;]&#x27;);
+          if (currentSpan) {
+            currentSpan.classList.add(&#x27;lx-current-highlight&#x27;);
+            currentSpan.scrollIntoView({block: &#x27;center&#x27;, behavior: &#x27;smooth&#x27;});
+          }
+        }
+
+        function nextExtraction() {
+          currentIndex = (currentIndex + 1) % extractions.length;
+          updateDisplay();
+        }
+
+        function prevExtraction() {
+          currentIndex = (currentIndex - 1 + extractions.length) % extractions.length;
+          updateDisplay();
+        }
+
+        function jumpToExtraction(index) {
+          currentIndex = parseInt(index);
+          updateDisplay();
+        }
+
+        function playPause() {
+          if (isPlaying) {
+            clearInterval(animationInterval);
+            isPlaying = false;
+          } else {
+            animationInterval = setInterval(nextExtraction, animationSpeed * 1000);
+            isPlaying = true;
+          }
+          updateDisplay();
+        }
+
+        window.playPause = playPause;
+        window.nextExtraction = nextExtraction;
+        window.prevExtraction = prevExtraction;
+        window.jumpToExtraction = jumpToExtraction;
+
+        updateDisplay();
+      })();
+    &lt;/script&gt;" width='100%' height='400px' style='border: 1px solid #ddd; border-radius: 8px;'></iframe><h2>SOP Document 2</h2><iframe srcdoc="&lt;style&gt;
+.lx-highlight { position: relative; border-radius:3px; padding:1px 2px;}
+.lx-highlight .lx-tooltip {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+  background: #333;
+  color: #fff;
+  text-align: left;
+  border-radius: 4px;
+  padding: 6px 8px;
+  position: absolute;
+  z-index: 1000;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  max-width: 240px;
+  white-space: normal;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.lx-highlight:hover .lx-tooltip { visibility: visible; opacity:1; }
+.lx-animated-wrapper { max-width: 100%; font-family: Arial, sans-serif; }
+.lx-controls {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 8px;
+  padding: 12px; margin-bottom: 16px;
+}
+.lx-button-row {
+  display: flex; justify-content: center; gap: 8px; margin-bottom: 12px;
+}
+.lx-control-btn {
+  background: #4285f4; color: white; border: none; border-radius: 4px;
+  padding: 8px 16px; cursor: pointer; font-size: 13px; font-weight: 500;
+  transition: background-color 0.2s;
+}
+.lx-control-btn:hover { background: #3367d6; }
+.lx-progress-container {
+  margin-bottom: 8px;
+}
+.lx-progress-slider {
+  width: 100%; margin: 0; appearance: none; height: 6px;
+  background: #ddd; border-radius: 3px; outline: none;
+}
+.lx-progress-slider::-webkit-slider-thumb {
+  appearance: none; width: 18px; height: 18px; background: #4285f4;
+  border-radius: 50%; cursor: pointer;
+}
+.lx-progress-slider::-moz-range-thumb {
+  width: 18px; height: 18px; background: #4285f4; border-radius: 50%;
+  cursor: pointer; border: none;
+}
+.lx-status-text {
+  text-align: center; font-size: 12px; color: #666; margin-top: 4px;
+}
+.lx-text-window {
+  font-family: monospace; white-space: pre-wrap; border: 1px solid #90caf9;
+  padding: 12px; max-height: 260px; overflow-y: auto; margin-bottom: 12px;
+  line-height: 1.6;
+}
+.lx-attributes-panel {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 6px;
+  padding: 8px 10px; margin-top: 8px; font-size: 13px;
+}
+.lx-current-highlight {
+  border-bottom: 4px solid #ff4444;
+  font-weight: bold;
+  animation: lx-pulse 1s ease-in-out;
+}
+@keyframes lx-pulse {
+  0% { text-decoration-color: #ff4444; }
+  50% { text-decoration-color: #ff0000; }
+  100% { text-decoration-color: #ff4444; }
+}
+.lx-legend {
+  font-size: 12px; margin-bottom: 8px;
+  padding-bottom: 8px; border-bottom: 1px solid #e0e0e0;
+}
+.lx-label {
+  display: inline-block;
+  padding: 2px 4px;
+  border-radius: 3px;
+  margin-right: 4px;
+  color: #000;
+}
+.lx-attr-key {
+  font-weight: 600;
+  color: #1565c0;
+  letter-spacing: 0.3px;
+}
+.lx-attr-value {
+  font-weight: 400;
+  opacity: 0.85;
+  letter-spacing: 0.2px;
+}
+
+/* Add optimizations with larger fonts and better readability for GIFs */
+.lx-gif-optimized .lx-text-window { font-size: 16px; line-height: 1.8; }
+.lx-gif-optimized .lx-attributes-panel { font-size: 15px; }
+.lx-gif-optimized .lx-current-highlight { text-decoration-thickness: 4px; }
+&lt;/style&gt;
+    &lt;div class=&quot;lx-animated-wrapper lx-gif-optimized&quot;&gt;
+      &lt;div class=&quot;lx-attributes-panel&quot;&gt;
+        &lt;div class=&quot;lx-legend&quot;&gt;Highlights Legend: &lt;span class=&quot;lx-label&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;JobStep&lt;/span&gt;&lt;/div&gt;
+        &lt;div id=&quot;attributesContainer&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;lx-text-window&quot; id=&quot;textWindow&quot;&gt;
+        SOP: Confined Space Entry - Tank Cleaning
+&lt;span class=&quot;lx-highlight lx-current-highlight&quot; data-idx=&quot;0&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;Before entering the tank, the supervisor must test the atmosphere using a calibrated multi-gas monitor. Oxygen deficiency and toxic gas buildup are the primary life-safety hazards. Do not enter until the atmosphere is cleared.&lt;/span&gt; &lt;span class=&quot;lx-highlight&quot; data-idx=&quot;1&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;Once cleared, the entrant must don a full-body harness attached to a retrieval line. An attendant must be stationed outside the hole at all times to monitor the entrant and operate the mechanical winch if emergency extraction is needed.&lt;/span&gt; &lt;span class=&quot;lx-highlight&quot; data-idx=&quot;2&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;Inside the tank, use the non-sparking scraper to remove the sludge from the walls. Standard steel tools can create sparks that might ignite residual flammable vapors.&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;lx-controls&quot;&gt;
+        &lt;div class=&quot;lx-button-row&quot;&gt;
+          &lt;button class=&quot;lx-control-btn&quot; onclick=&quot;playPause()&quot;&gt;▶️ Play&lt;/button&gt;
+          &lt;button class=&quot;lx-control-btn&quot; onclick=&quot;prevExtraction()&quot;&gt;⏮ Previous&lt;/button&gt;
+          &lt;button class=&quot;lx-control-btn&quot; onclick=&quot;nextExtraction()&quot;&gt;⏭ Next&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;lx-progress-container&quot;&gt;
+          &lt;input type=&quot;range&quot; id=&quot;progressSlider&quot; class=&quot;lx-progress-slider&quot;
+                 min=&quot;0&quot; max=&quot;2&quot; value=&quot;0&quot;
+                 onchange=&quot;jumpToExtraction(this.value)&quot;&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;lx-status-text&quot;&gt;
+          Entity &lt;span id=&quot;entityInfo&quot;&gt;1/3&lt;/span&gt; |
+          Pos &lt;span id=&quot;posInfo&quot;&gt;[42-268]&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;script&gt;
+      (function() {
+        const extractions = [{&quot;index&quot;: 0, &quot;class&quot;: &quot;JobStep&quot;, &quot;text&quot;: &quot;Before entering the tank, the supervisor must test the atmosphere using a calibrated multi-gas monitor. Oxygen deficiency and toxic gas buildup are the primary life-safety hazards. Do not enter until the atmosphere is cleared.&quot;, &quot;color&quot;: &quot;#D2E3FC&quot;, &quot;startPos&quot;: 42, &quot;endPos&quot;: 268, &quot;beforeText&quot;: &quot;SOP: Confined Space Entry - Tank Cleaning\n&quot;, &quot;extractionText&quot;: &quot;Before entering the tank, the supervisor must test the atmosphere using a calibrated multi-gas monitor. Oxygen deficiency and toxic gas buildup are the primary life-safety hazards. Do not enter until the atmosphere is cleared.&quot;, &quot;afterText&quot;: &quot; Once cleared, the entrant must don a full-body harness attached to a retrieval line. An attendant must be stationed outside the hole at all times to &quot;, &quot;attributesHtml&quot;: &quot;&lt;div&gt;&lt;strong&gt;class:&lt;/strong&gt; JobStep&lt;/div&gt;&lt;div&gt;&lt;strong&gt;attributes:&lt;/strong&gt; {&lt;span class=\&quot;lx-attr-key\&quot;&gt;step_number&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;1&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;action_description&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Test the atmosphere using a calibrated multi-gas monitor.&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;associated_hazards&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Oxygen deficiency, Toxic gas buildup&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;required_controls&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Use calibrated multi-gas monitor, Do not enter until atmosphere is cleared&lt;/span&gt;}&lt;/div&gt;&quot;}, {&quot;index&quot;: 1, &quot;class&quot;: &quot;JobStep&quot;, &quot;text&quot;: &quot;Once cleared, the entrant must don a full-body harness attached to a retrieval line. An attendant must be stationed outside the hole at all times to monitor the entrant and operate the mechanical winch if emergency extraction is needed.&quot;, &quot;color&quot;: &quot;#D2E3FC&quot;, &quot;startPos&quot;: 269, &quot;endPos&quot;: 505, &quot;beforeText&quot;: &quot;ibrated multi-gas monitor. Oxygen deficiency and toxic gas buildup are the primary life-safety hazards. Do not enter until the atmosphere is cleared. &quot;, &quot;extractionText&quot;: &quot;Once cleared, the entrant must don a full-body harness attached to a retrieval line. An attendant must be stationed outside the hole at all times to monitor the entrant and operate the mechanical winch if emergency extraction is needed.&quot;, &quot;afterText&quot;: &quot; Inside the tank, use the non-sparking scraper to remove the sludge from the walls. Standard steel tools can create sparks that might ignite residual &quot;, &quot;attributesHtml&quot;: &quot;&lt;div&gt;&lt;strong&gt;class:&lt;/strong&gt; JobStep&lt;/div&gt;&lt;div&gt;&lt;strong&gt;attributes:&lt;/strong&gt; {&lt;span class=\&quot;lx-attr-key\&quot;&gt;step_number&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;2&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;action_description&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Entrant dons a full-body harness attached to a retrieval line, and an attendant is stationed outside the hole.&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;associated_hazards&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Entrapment, Fall hazard, Need for emergency extraction&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;required_controls&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Wear full-body harness, Attach retrieval line, Attendant stationed outside, Attendant monitors entrant, Attendant operates mechanical winch if needed&lt;/span&gt;}&lt;/div&gt;&quot;}, {&quot;index&quot;: 2, &quot;class&quot;: &quot;JobStep&quot;, &quot;text&quot;: &quot;Inside the tank, use the non-sparking scraper to remove the sludge from the walls. Standard steel tools can create sparks that might ignite residual flammable vapors.&quot;, &quot;color&quot;: &quot;#D2E3FC&quot;, &quot;startPos&quot;: 506, &quot;endPos&quot;: 672, &quot;beforeText&quot;: &quot; attendant must be stationed outside the hole at all times to monitor the entrant and operate the mechanical winch if emergency extraction is needed. &quot;, &quot;extractionText&quot;: &quot;Inside the tank, use the non-sparking scraper to remove the sludge from the walls. Standard steel tools can create sparks that might ignite residual flammable vapors.&quot;, &quot;afterText&quot;: &quot;&quot;, &quot;attributesHtml&quot;: &quot;&lt;div&gt;&lt;strong&gt;class:&lt;/strong&gt; JobStep&lt;/div&gt;&lt;div&gt;&lt;strong&gt;attributes:&lt;/strong&gt; {&lt;span class=\&quot;lx-attr-key\&quot;&gt;step_number&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;3&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;action_description&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Use the non-sparking scraper to remove sludge from the tank walls.&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;associated_hazards&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Ignition of residual flammable vapors, Spark creation from standard steel tools&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;required_controls&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Use non-sparking scraper&lt;/span&gt;}&lt;/div&gt;&quot;}];
+        let currentIndex = 0;
+        let isPlaying = false;
+        let animationInterval = null;
+        let animationSpeed = 1.0;
+
+        function updateDisplay() {
+          const extraction = extractions[currentIndex];
+          if (!extraction) return;
+
+          document.getElementById(&#x27;attributesContainer&#x27;).innerHTML = extraction.attributesHtml;
+          document.getElementById(&#x27;entityInfo&#x27;).textContent = (currentIndex + 1) + &#x27;/&#x27; + extractions.length;
+          document.getElementById(&#x27;posInfo&#x27;).textContent = &#x27;[&#x27; + extraction.startPos + &#x27;-&#x27; + extraction.endPos + &#x27;]&#x27;;
+          document.getElementById(&#x27;progressSlider&#x27;).value = currentIndex;
+
+          const playBtn = document.querySelector(&#x27;.lx-control-btn&#x27;);
+          if (playBtn) playBtn.textContent = isPlaying ? &#x27;⏸ Pause&#x27; : &#x27;▶️ Play&#x27;;
+
+          const prevHighlight = document.querySelector(&#x27;.lx-text-window .lx-current-highlight&#x27;);
+          if (prevHighlight) prevHighlight.classList.remove(&#x27;lx-current-highlight&#x27;);
+          const currentSpan = document.querySelector(&#x27;.lx-text-window span[data-idx=&quot;&#x27; + currentIndex + &#x27;&quot;]&#x27;);
+          if (currentSpan) {
+            currentSpan.classList.add(&#x27;lx-current-highlight&#x27;);
+            currentSpan.scrollIntoView({block: &#x27;center&#x27;, behavior: &#x27;smooth&#x27;});
+          }
+        }
+
+        function nextExtraction() {
+          currentIndex = (currentIndex + 1) % extractions.length;
+          updateDisplay();
+        }
+
+        function prevExtraction() {
+          currentIndex = (currentIndex - 1 + extractions.length) % extractions.length;
+          updateDisplay();
+        }
+
+        function jumpToExtraction(index) {
+          currentIndex = parseInt(index);
+          updateDisplay();
+        }
+
+        function playPause() {
+          if (isPlaying) {
+            clearInterval(animationInterval);
+            isPlaying = false;
+          } else {
+            animationInterval = setInterval(nextExtraction, animationSpeed * 1000);
+            isPlaying = true;
+          }
+          updateDisplay();
+        }
+
+        window.playPause = playPause;
+        window.nextExtraction = nextExtraction;
+        window.prevExtraction = prevExtraction;
+        window.jumpToExtraction = jumpToExtraction;
+
+        updateDisplay();
+      })();
+    &lt;/script&gt;" width='100%' height='400px' style='border: 1px solid #ddd; border-radius: 8px;'></iframe></body></html>

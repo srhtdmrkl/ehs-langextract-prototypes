@@ -1,0 +1,753 @@
+<html><body style='font-family: sans-serif; max-width: 900px; margin: auto; padding: 20px;'><h1>EHS Incident Prototypes</h1><h2>Document 1</h2><iframe srcdoc="&lt;style&gt;
+.lx-highlight { position: relative; border-radius:3px; padding:1px 2px;}
+.lx-highlight .lx-tooltip {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+  background: #333;
+  color: #fff;
+  text-align: left;
+  border-radius: 4px;
+  padding: 6px 8px;
+  position: absolute;
+  z-index: 1000;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  max-width: 240px;
+  white-space: normal;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.lx-highlight:hover .lx-tooltip { visibility: visible; opacity:1; }
+.lx-animated-wrapper { max-width: 100%; font-family: Arial, sans-serif; }
+.lx-controls {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 8px;
+  padding: 12px; margin-bottom: 16px;
+}
+.lx-button-row {
+  display: flex; justify-content: center; gap: 8px; margin-bottom: 12px;
+}
+.lx-control-btn {
+  background: #4285f4; color: white; border: none; border-radius: 4px;
+  padding: 8px 16px; cursor: pointer; font-size: 13px; font-weight: 500;
+  transition: background-color 0.2s;
+}
+.lx-control-btn:hover { background: #3367d6; }
+.lx-progress-container {
+  margin-bottom: 8px;
+}
+.lx-progress-slider {
+  width: 100%; margin: 0; appearance: none; height: 6px;
+  background: #ddd; border-radius: 3px; outline: none;
+}
+.lx-progress-slider::-webkit-slider-thumb {
+  appearance: none; width: 18px; height: 18px; background: #4285f4;
+  border-radius: 50%; cursor: pointer;
+}
+.lx-progress-slider::-moz-range-thumb {
+  width: 18px; height: 18px; background: #4285f4; border-radius: 50%;
+  cursor: pointer; border: none;
+}
+.lx-status-text {
+  text-align: center; font-size: 12px; color: #666; margin-top: 4px;
+}
+.lx-text-window {
+  font-family: monospace; white-space: pre-wrap; border: 1px solid #90caf9;
+  padding: 12px; max-height: 260px; overflow-y: auto; margin-bottom: 12px;
+  line-height: 1.6;
+}
+.lx-attributes-panel {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 6px;
+  padding: 8px 10px; margin-top: 8px; font-size: 13px;
+}
+.lx-current-highlight {
+  border-bottom: 4px solid #ff4444;
+  font-weight: bold;
+  animation: lx-pulse 1s ease-in-out;
+}
+@keyframes lx-pulse {
+  0% { text-decoration-color: #ff4444; }
+  50% { text-decoration-color: #ff0000; }
+  100% { text-decoration-color: #ff4444; }
+}
+.lx-legend {
+  font-size: 12px; margin-bottom: 8px;
+  padding-bottom: 8px; border-bottom: 1px solid #e0e0e0;
+}
+.lx-label {
+  display: inline-block;
+  padding: 2px 4px;
+  border-radius: 3px;
+  margin-right: 4px;
+  color: #000;
+}
+.lx-attr-key {
+  font-weight: 600;
+  color: #1565c0;
+  letter-spacing: 0.3px;
+}
+.lx-attr-value {
+  font-weight: 400;
+  opacity: 0.85;
+  letter-spacing: 0.2px;
+}
+
+/* Add optimizations with larger fonts and better readability for GIFs */
+.lx-gif-optimized .lx-text-window { font-size: 16px; line-height: 1.8; }
+.lx-gif-optimized .lx-attributes-panel { font-size: 15px; }
+.lx-gif-optimized .lx-current-highlight { text-decoration-thickness: 4px; }
+&lt;/style&gt;
+&lt;div class=&quot;lx-animated-wrapper lx-gif-optimized&quot;&gt;
+  &lt;div class=&quot;lx-attributes-panel&quot;&gt;
+    &lt;div class=&quot;lx-legend&quot;&gt;Highlights Legend: &lt;span class=&quot;lx-label&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;Incident&lt;/span&gt;&lt;/div&gt;
+    &lt;div id=&quot;attributesContainer&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;lx-text-window&quot; id=&quot;textWindow&quot;&gt;
+    While using a pallet jack to move a heavy load in the warehouse, the &lt;span class=&quot;lx-highlight lx-current-highlight&quot; data-idx=&quot;0&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;operator&amp;#x27;s foot got caught under the wheel, resulting in a crushed toe&lt;/span&gt;. The operator was wearing standard soft-toe sneakers instead of steel-toed boots as required by the area safety policy.
+  &lt;/div&gt;
+  &lt;div class=&quot;lx-controls&quot;&gt;
+    &lt;div class=&quot;lx-button-row&quot;&gt;
+      &lt;button class=&quot;lx-control-btn&quot; onclick=&quot;playPause()&quot;&gt;▶️ Play&lt;/button&gt;
+      &lt;button class=&quot;lx-control-btn&quot; onclick=&quot;prevExtraction()&quot;&gt;⏮ Previous&lt;/button&gt;
+      &lt;button class=&quot;lx-control-btn&quot; onclick=&quot;nextExtraction()&quot;&gt;⏭ Next&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;lx-progress-container&quot;&gt;
+      &lt;input type=&quot;range&quot; id=&quot;progressSlider&quot; class=&quot;lx-progress-slider&quot;
+             min=&quot;0&quot; max=&quot;0&quot; value=&quot;0&quot;
+             onchange=&quot;jumpToExtraction(this.value)&quot;&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;lx-status-text&quot;&gt;
+      Entity &lt;span id=&quot;entityInfo&quot;&gt;1/1&lt;/span&gt; |
+      Pos &lt;span id=&quot;posInfo&quot;&gt;[69-139]&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  (function() {
+    const extractions = [{&quot;index&quot;: 0, &quot;class&quot;: &quot;Incident&quot;, &quot;text&quot;: &quot;operator&#x27;s foot got caught under the wheel, resulting in a crushed toe&quot;, &quot;color&quot;: &quot;#D2E3FC&quot;, &quot;startPos&quot;: 69, &quot;endPos&quot;: 139, &quot;beforeText&quot;: &quot;While using a pallet jack to move a heavy load in the warehouse, the &quot;, &quot;extractionText&quot;: &quot;operator&amp;#x27;s foot got caught under the wheel, resulting in a crushed toe&quot;, &quot;afterText&quot;: &quot;. The operator was wearing standard soft-toe sneakers instead of steel-toed boots as required by the area safety policy.&quot;, &quot;attributesHtml&quot;: &quot;&lt;div&gt;&lt;strong&gt;class:&lt;/strong&gt; Incident&lt;/div&gt;&lt;div&gt;&lt;strong&gt;attributes:&lt;/strong&gt; {&lt;span class=\&quot;lx-attr-key\&quot;&gt;event_type&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Caught in/under&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;body_part&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Foot/Toe&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;injury_type&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Crushing&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;immediate_causes&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Improper PPE&lt;/span&gt;}&lt;/div&gt;&quot;}];
+    let currentIndex = 0;
+    let isPlaying = false;
+    let animationInterval = null;
+    let animationSpeed = 1.0;
+
+    function updateDisplay() {
+      const extraction = extractions[currentIndex];
+      if (!extraction) return;
+
+      document.getElementById(&#x27;attributesContainer&#x27;).innerHTML = extraction.attributesHtml;
+      document.getElementById(&#x27;entityInfo&#x27;).textContent = (currentIndex + 1) + &#x27;/&#x27; + extractions.length;
+      document.getElementById(&#x27;posInfo&#x27;).textContent = &#x27;[&#x27; + extraction.startPos + &#x27;-&#x27; + extraction.endPos + &#x27;]&#x27;;
+      document.getElementById(&#x27;progressSlider&#x27;).value = currentIndex;
+
+      const playBtn = document.querySelector(&#x27;.lx-control-btn&#x27;);
+      if (playBtn) playBtn.textContent = isPlaying ? &#x27;⏸ Pause&#x27; : &#x27;▶️ Play&#x27;;
+
+      const prevHighlight = document.querySelector(&#x27;.lx-text-window .lx-current-highlight&#x27;);
+      if (prevHighlight) prevHighlight.classList.remove(&#x27;lx-current-highlight&#x27;);
+      const currentSpan = document.querySelector(&#x27;.lx-text-window span[data-idx=&quot;&#x27; + currentIndex + &#x27;&quot;]&#x27;);
+      if (currentSpan) {
+        currentSpan.classList.add(&#x27;lx-current-highlight&#x27;);
+        currentSpan.scrollIntoView({block: &#x27;center&#x27;, behavior: &#x27;smooth&#x27;});
+      }
+    }
+
+    function nextExtraction() {
+      currentIndex = (currentIndex + 1) % extractions.length;
+      updateDisplay();
+    }
+
+    function prevExtraction() {
+      currentIndex = (currentIndex - 1 + extractions.length) % extractions.length;
+      updateDisplay();
+    }
+
+    function jumpToExtraction(index) {
+      currentIndex = parseInt(index);
+      updateDisplay();
+    }
+
+    function playPause() {
+      if (isPlaying) {
+        clearInterval(animationInterval);
+        isPlaying = false;
+      } else {
+        animationInterval = setInterval(nextExtraction, animationSpeed * 1000);
+        isPlaying = true;
+      }
+      updateDisplay();
+    }
+
+    window.playPause = playPause;
+    window.nextExtraction = nextExtraction;
+    window.prevExtraction = prevExtraction;
+    window.jumpToExtraction = jumpToExtraction;
+
+    updateDisplay();
+  })();
+&lt;/script&gt;" width='100%' height='600px' style='border: 1px solid #ddd; border-radius: 8px;'></iframe><hr style='margin: 40px 0; border: 0; border-top: 1px solid #ccc;'><h2>Document 2</h2><iframe srcdoc="&lt;style&gt;
+.lx-highlight { position: relative; border-radius:3px; padding:1px 2px;}
+.lx-highlight .lx-tooltip {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+  background: #333;
+  color: #fff;
+  text-align: left;
+  border-radius: 4px;
+  padding: 6px 8px;
+  position: absolute;
+  z-index: 1000;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  max-width: 240px;
+  white-space: normal;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.lx-highlight:hover .lx-tooltip { visibility: visible; opacity:1; }
+.lx-animated-wrapper { max-width: 100%; font-family: Arial, sans-serif; }
+.lx-controls {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 8px;
+  padding: 12px; margin-bottom: 16px;
+}
+.lx-button-row {
+  display: flex; justify-content: center; gap: 8px; margin-bottom: 12px;
+}
+.lx-control-btn {
+  background: #4285f4; color: white; border: none; border-radius: 4px;
+  padding: 8px 16px; cursor: pointer; font-size: 13px; font-weight: 500;
+  transition: background-color 0.2s;
+}
+.lx-control-btn:hover { background: #3367d6; }
+.lx-progress-container {
+  margin-bottom: 8px;
+}
+.lx-progress-slider {
+  width: 100%; margin: 0; appearance: none; height: 6px;
+  background: #ddd; border-radius: 3px; outline: none;
+}
+.lx-progress-slider::-webkit-slider-thumb {
+  appearance: none; width: 18px; height: 18px; background: #4285f4;
+  border-radius: 50%; cursor: pointer;
+}
+.lx-progress-slider::-moz-range-thumb {
+  width: 18px; height: 18px; background: #4285f4; border-radius: 50%;
+  cursor: pointer; border: none;
+}
+.lx-status-text {
+  text-align: center; font-size: 12px; color: #666; margin-top: 4px;
+}
+.lx-text-window {
+  font-family: monospace; white-space: pre-wrap; border: 1px solid #90caf9;
+  padding: 12px; max-height: 260px; overflow-y: auto; margin-bottom: 12px;
+  line-height: 1.6;
+}
+.lx-attributes-panel {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 6px;
+  padding: 8px 10px; margin-top: 8px; font-size: 13px;
+}
+.lx-current-highlight {
+  border-bottom: 4px solid #ff4444;
+  font-weight: bold;
+  animation: lx-pulse 1s ease-in-out;
+}
+@keyframes lx-pulse {
+  0% { text-decoration-color: #ff4444; }
+  50% { text-decoration-color: #ff0000; }
+  100% { text-decoration-color: #ff4444; }
+}
+.lx-legend {
+  font-size: 12px; margin-bottom: 8px;
+  padding-bottom: 8px; border-bottom: 1px solid #e0e0e0;
+}
+.lx-label {
+  display: inline-block;
+  padding: 2px 4px;
+  border-radius: 3px;
+  margin-right: 4px;
+  color: #000;
+}
+.lx-attr-key {
+  font-weight: 600;
+  color: #1565c0;
+  letter-spacing: 0.3px;
+}
+.lx-attr-value {
+  font-weight: 400;
+  opacity: 0.85;
+  letter-spacing: 0.2px;
+}
+
+/* Add optimizations with larger fonts and better readability for GIFs */
+.lx-gif-optimized .lx-text-window { font-size: 16px; line-height: 1.8; }
+.lx-gif-optimized .lx-attributes-panel { font-size: 15px; }
+.lx-gif-optimized .lx-current-highlight { text-decoration-thickness: 4px; }
+&lt;/style&gt;
+&lt;div class=&quot;lx-animated-wrapper lx-gif-optimized&quot;&gt;
+  &lt;div class=&quot;lx-attributes-panel&quot;&gt;
+    &lt;div class=&quot;lx-legend&quot;&gt;Highlights Legend: &lt;span class=&quot;lx-label&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;Incident&lt;/span&gt;&lt;/div&gt;
+    &lt;div id=&quot;attributesContainer&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;lx-text-window&quot; id=&quot;textWindow&quot;&gt;
+    A maintenance technician was attempting to clear a jam in the packaging conveyor. They bypassed the standard LOTO (Lockout/Tagout) procedure because &amp;quot;it would only take a second&amp;quot;. &lt;span class=&quot;lx-highlight lx-current-highlight&quot; data-idx=&quot;0&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;The machine cycled unexpectedly and caught their right hand, causing a severe laceration and avulsion to two fingers&lt;/span&gt;.
+  &lt;/div&gt;
+  &lt;div class=&quot;lx-controls&quot;&gt;
+    &lt;div class=&quot;lx-button-row&quot;&gt;
+      &lt;button class=&quot;lx-control-btn&quot; onclick=&quot;playPause()&quot;&gt;▶️ Play&lt;/button&gt;
+      &lt;button class=&quot;lx-control-btn&quot; onclick=&quot;prevExtraction()&quot;&gt;⏮ Previous&lt;/button&gt;
+      &lt;button class=&quot;lx-control-btn&quot; onclick=&quot;nextExtraction()&quot;&gt;⏭ Next&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;lx-progress-container&quot;&gt;
+      &lt;input type=&quot;range&quot; id=&quot;progressSlider&quot; class=&quot;lx-progress-slider&quot;
+             min=&quot;0&quot; max=&quot;0&quot; value=&quot;0&quot;
+             onchange=&quot;jumpToExtraction(this.value)&quot;&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;lx-status-text&quot;&gt;
+      Entity &lt;span id=&quot;entityInfo&quot;&gt;1/1&lt;/span&gt; |
+      Pos &lt;span id=&quot;posInfo&quot;&gt;[180-296]&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  (function() {
+    const extractions = [{&quot;index&quot;: 0, &quot;class&quot;: &quot;Incident&quot;, &quot;text&quot;: &quot;The machine cycled unexpectedly and caught their right hand, causing a severe laceration and avulsion to two fingers&quot;, &quot;color&quot;: &quot;#D2E3FC&quot;, &quot;startPos&quot;: 180, &quot;endPos&quot;: 296, &quot;beforeText&quot;: &quot;ttempting to clear a jam in the packaging conveyor. They bypassed the standard LOTO (Lockout/Tagout) procedure because &amp;quot;it would only take a second&amp;quot;. &quot;, &quot;extractionText&quot;: &quot;The machine cycled unexpectedly and caught their right hand, causing a severe laceration and avulsion to two fingers&quot;, &quot;afterText&quot;: &quot;.&quot;, &quot;attributesHtml&quot;: &quot;&lt;div&gt;&lt;strong&gt;class:&lt;/strong&gt; Incident&lt;/div&gt;&lt;div&gt;&lt;strong&gt;attributes:&lt;/strong&gt; {&lt;span class=\&quot;lx-attr-key\&quot;&gt;event_type&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Caught in/under&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;body_part&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Hand/Finger&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;injury_type&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Laceration&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;immediate_causes&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Failure to follow LOTO procedure, Working on energized equipment&lt;/span&gt;}&lt;/div&gt;&quot;}];
+    let currentIndex = 0;
+    let isPlaying = false;
+    let animationInterval = null;
+    let animationSpeed = 1.0;
+
+    function updateDisplay() {
+      const extraction = extractions[currentIndex];
+      if (!extraction) return;
+
+      document.getElementById(&#x27;attributesContainer&#x27;).innerHTML = extraction.attributesHtml;
+      document.getElementById(&#x27;entityInfo&#x27;).textContent = (currentIndex + 1) + &#x27;/&#x27; + extractions.length;
+      document.getElementById(&#x27;posInfo&#x27;).textContent = &#x27;[&#x27; + extraction.startPos + &#x27;-&#x27; + extraction.endPos + &#x27;]&#x27;;
+      document.getElementById(&#x27;progressSlider&#x27;).value = currentIndex;
+
+      const playBtn = document.querySelector(&#x27;.lx-control-btn&#x27;);
+      if (playBtn) playBtn.textContent = isPlaying ? &#x27;⏸ Pause&#x27; : &#x27;▶️ Play&#x27;;
+
+      const prevHighlight = document.querySelector(&#x27;.lx-text-window .lx-current-highlight&#x27;);
+      if (prevHighlight) prevHighlight.classList.remove(&#x27;lx-current-highlight&#x27;);
+      const currentSpan = document.querySelector(&#x27;.lx-text-window span[data-idx=&quot;&#x27; + currentIndex + &#x27;&quot;]&#x27;);
+      if (currentSpan) {
+        currentSpan.classList.add(&#x27;lx-current-highlight&#x27;);
+        currentSpan.scrollIntoView({block: &#x27;center&#x27;, behavior: &#x27;smooth&#x27;});
+      }
+    }
+
+    function nextExtraction() {
+      currentIndex = (currentIndex + 1) % extractions.length;
+      updateDisplay();
+    }
+
+    function prevExtraction() {
+      currentIndex = (currentIndex - 1 + extractions.length) % extractions.length;
+      updateDisplay();
+    }
+
+    function jumpToExtraction(index) {
+      currentIndex = parseInt(index);
+      updateDisplay();
+    }
+
+    function playPause() {
+      if (isPlaying) {
+        clearInterval(animationInterval);
+        isPlaying = false;
+      } else {
+        animationInterval = setInterval(nextExtraction, animationSpeed * 1000);
+        isPlaying = true;
+      }
+      updateDisplay();
+    }
+
+    window.playPause = playPause;
+    window.nextExtraction = nextExtraction;
+    window.prevExtraction = prevExtraction;
+    window.jumpToExtraction = jumpToExtraction;
+
+    updateDisplay();
+  })();
+&lt;/script&gt;" width='100%' height='600px' style='border: 1px solid #ddd; border-radius: 8px;'></iframe><hr style='margin: 40px 0; border: 0; border-top: 1px solid #ccc;'><h2>Document 3</h2><iframe srcdoc="&lt;style&gt;
+.lx-highlight { position: relative; border-radius:3px; padding:1px 2px;}
+.lx-highlight .lx-tooltip {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+  background: #333;
+  color: #fff;
+  text-align: left;
+  border-radius: 4px;
+  padding: 6px 8px;
+  position: absolute;
+  z-index: 1000;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  max-width: 240px;
+  white-space: normal;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.lx-highlight:hover .lx-tooltip { visibility: visible; opacity:1; }
+.lx-animated-wrapper { max-width: 100%; font-family: Arial, sans-serif; }
+.lx-controls {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 8px;
+  padding: 12px; margin-bottom: 16px;
+}
+.lx-button-row {
+  display: flex; justify-content: center; gap: 8px; margin-bottom: 12px;
+}
+.lx-control-btn {
+  background: #4285f4; color: white; border: none; border-radius: 4px;
+  padding: 8px 16px; cursor: pointer; font-size: 13px; font-weight: 500;
+  transition: background-color 0.2s;
+}
+.lx-control-btn:hover { background: #3367d6; }
+.lx-progress-container {
+  margin-bottom: 8px;
+}
+.lx-progress-slider {
+  width: 100%; margin: 0; appearance: none; height: 6px;
+  background: #ddd; border-radius: 3px; outline: none;
+}
+.lx-progress-slider::-webkit-slider-thumb {
+  appearance: none; width: 18px; height: 18px; background: #4285f4;
+  border-radius: 50%; cursor: pointer;
+}
+.lx-progress-slider::-moz-range-thumb {
+  width: 18px; height: 18px; background: #4285f4; border-radius: 50%;
+  cursor: pointer; border: none;
+}
+.lx-status-text {
+  text-align: center; font-size: 12px; color: #666; margin-top: 4px;
+}
+.lx-text-window {
+  font-family: monospace; white-space: pre-wrap; border: 1px solid #90caf9;
+  padding: 12px; max-height: 260px; overflow-y: auto; margin-bottom: 12px;
+  line-height: 1.6;
+}
+.lx-attributes-panel {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 6px;
+  padding: 8px 10px; margin-top: 8px; font-size: 13px;
+}
+.lx-current-highlight {
+  border-bottom: 4px solid #ff4444;
+  font-weight: bold;
+  animation: lx-pulse 1s ease-in-out;
+}
+@keyframes lx-pulse {
+  0% { text-decoration-color: #ff4444; }
+  50% { text-decoration-color: #ff0000; }
+  100% { text-decoration-color: #ff4444; }
+}
+.lx-legend {
+  font-size: 12px; margin-bottom: 8px;
+  padding-bottom: 8px; border-bottom: 1px solid #e0e0e0;
+}
+.lx-label {
+  display: inline-block;
+  padding: 2px 4px;
+  border-radius: 3px;
+  margin-right: 4px;
+  color: #000;
+}
+.lx-attr-key {
+  font-weight: 600;
+  color: #1565c0;
+  letter-spacing: 0.3px;
+}
+.lx-attr-value {
+  font-weight: 400;
+  opacity: 0.85;
+  letter-spacing: 0.2px;
+}
+
+/* Add optimizations with larger fonts and better readability for GIFs */
+.lx-gif-optimized .lx-text-window { font-size: 16px; line-height: 1.8; }
+.lx-gif-optimized .lx-attributes-panel { font-size: 15px; }
+.lx-gif-optimized .lx-current-highlight { text-decoration-thickness: 4px; }
+&lt;/style&gt;
+&lt;div class=&quot;lx-animated-wrapper lx-gif-optimized&quot;&gt;
+  &lt;div class=&quot;lx-attributes-panel&quot;&gt;
+    &lt;div class=&quot;lx-legend&quot;&gt;Highlights Legend: &lt;span class=&quot;lx-label&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;Incident&lt;/span&gt;&lt;/div&gt;
+    &lt;div id=&quot;attributesContainer&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;lx-text-window&quot; id=&quot;textWindow&quot;&gt;
+    During the morning shift, &lt;span class=&quot;lx-highlight lx-current-highlight&quot; data-idx=&quot;0&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;an employee was walking through the chemical storage area and inhaled strong vapors from an improperly sealed drum of cleaning solvent&lt;/span&gt;. The employee experienced dizziness and nausea and was sent to the onsite clinic for evaluation. The ventilation system in that zone had been marked as &amp;quot;underperforming&amp;quot; during the last inspection.
+  &lt;/div&gt;
+  &lt;div class=&quot;lx-controls&quot;&gt;
+    &lt;div class=&quot;lx-button-row&quot;&gt;
+      &lt;button class=&quot;lx-control-btn&quot; onclick=&quot;playPause()&quot;&gt;▶️ Play&lt;/button&gt;
+      &lt;button class=&quot;lx-control-btn&quot; onclick=&quot;prevExtraction()&quot;&gt;⏮ Previous&lt;/button&gt;
+      &lt;button class=&quot;lx-control-btn&quot; onclick=&quot;nextExtraction()&quot;&gt;⏭ Next&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;lx-progress-container&quot;&gt;
+      &lt;input type=&quot;range&quot; id=&quot;progressSlider&quot; class=&quot;lx-progress-slider&quot;
+             min=&quot;0&quot; max=&quot;0&quot; value=&quot;0&quot;
+             onchange=&quot;jumpToExtraction(this.value)&quot;&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;lx-status-text&quot;&gt;
+      Entity &lt;span id=&quot;entityInfo&quot;&gt;1/1&lt;/span&gt; |
+      Pos &lt;span id=&quot;posInfo&quot;&gt;[26-160]&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  (function() {
+    const extractions = [{&quot;index&quot;: 0, &quot;class&quot;: &quot;Incident&quot;, &quot;text&quot;: &quot;an employee was walking through the chemical storage area and inhaled strong vapors from an improperly sealed drum of cleaning solvent&quot;, &quot;color&quot;: &quot;#D2E3FC&quot;, &quot;startPos&quot;: 26, &quot;endPos&quot;: 160, &quot;beforeText&quot;: &quot;During the morning shift, &quot;, &quot;extractionText&quot;: &quot;an employee was walking through the chemical storage area and inhaled strong vapors from an improperly sealed drum of cleaning solvent&quot;, &quot;afterText&quot;: &quot;. The employee experienced dizziness and nausea and was sent to the onsite clinic for evaluation. The ventilation system in that zone had been marked &quot;, &quot;attributesHtml&quot;: &quot;&lt;div&gt;&lt;strong&gt;class:&lt;/strong&gt; Incident&lt;/div&gt;&lt;div&gt;&lt;strong&gt;attributes:&lt;/strong&gt; {&lt;span class=\&quot;lx-attr-key\&quot;&gt;event_type&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Exposure to hazardous substance&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;body_part&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Multiple Parts&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;injury_type&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Burn&lt;/span&gt;, &lt;span class=\&quot;lx-attr-key\&quot;&gt;immediate_causes&lt;/span&gt;: &lt;span class=\&quot;lx-attr-value\&quot;&gt;Improper container sealing, Inadequate ventilation system&lt;/span&gt;}&lt;/div&gt;&quot;}];
+    let currentIndex = 0;
+    let isPlaying = false;
+    let animationInterval = null;
+    let animationSpeed = 1.0;
+
+    function updateDisplay() {
+      const extraction = extractions[currentIndex];
+      if (!extraction) return;
+
+      document.getElementById(&#x27;attributesContainer&#x27;).innerHTML = extraction.attributesHtml;
+      document.getElementById(&#x27;entityInfo&#x27;).textContent = (currentIndex + 1) + &#x27;/&#x27; + extractions.length;
+      document.getElementById(&#x27;posInfo&#x27;).textContent = &#x27;[&#x27; + extraction.startPos + &#x27;-&#x27; + extraction.endPos + &#x27;]&#x27;;
+      document.getElementById(&#x27;progressSlider&#x27;).value = currentIndex;
+
+      const playBtn = document.querySelector(&#x27;.lx-control-btn&#x27;);
+      if (playBtn) playBtn.textContent = isPlaying ? &#x27;⏸ Pause&#x27; : &#x27;▶️ Play&#x27;;
+
+      const prevHighlight = document.querySelector(&#x27;.lx-text-window .lx-current-highlight&#x27;);
+      if (prevHighlight) prevHighlight.classList.remove(&#x27;lx-current-highlight&#x27;);
+      const currentSpan = document.querySelector(&#x27;.lx-text-window span[data-idx=&quot;&#x27; + currentIndex + &#x27;&quot;]&#x27;);
+      if (currentSpan) {
+        currentSpan.classList.add(&#x27;lx-current-highlight&#x27;);
+        currentSpan.scrollIntoView({block: &#x27;center&#x27;, behavior: &#x27;smooth&#x27;});
+      }
+    }
+
+    function nextExtraction() {
+      currentIndex = (currentIndex + 1) % extractions.length;
+      updateDisplay();
+    }
+
+    function prevExtraction() {
+      currentIndex = (currentIndex - 1 + extractions.length) % extractions.length;
+      updateDisplay();
+    }
+
+    function jumpToExtraction(index) {
+      currentIndex = parseInt(index);
+      updateDisplay();
+    }
+
+    function playPause() {
+      if (isPlaying) {
+        clearInterval(animationInterval);
+        isPlaying = false;
+      } else {
+        animationInterval = setInterval(nextExtraction, animationSpeed * 1000);
+        isPlaying = true;
+      }
+      updateDisplay();
+    }
+
+    window.playPause = playPause;
+    window.nextExtraction = nextExtraction;
+    window.prevExtraction = prevExtraction;
+    window.jumpToExtraction = jumpToExtraction;
+
+    updateDisplay();
+  })();
+&lt;/script&gt;" width='100%' height='600px' style='border: 1px solid #ddd; border-radius: 8px;'></iframe><hr style='margin: 40px 0; border: 0; border-top: 1px solid #ccc;'><h2>Document 4</h2><iframe srcdoc="&lt;style&gt;
+.lx-highlight { position: relative; border-radius:3px; padding:1px 2px;}
+.lx-highlight .lx-tooltip {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+  background: #333;
+  color: #fff;
+  text-align: left;
+  border-radius: 4px;
+  padding: 6px 8px;
+  position: absolute;
+  z-index: 1000;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  max-width: 240px;
+  white-space: normal;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.lx-highlight:hover .lx-tooltip { visibility: visible; opacity:1; }
+.lx-animated-wrapper { max-width: 100%; font-family: Arial, sans-serif; }
+.lx-controls {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 8px;
+  padding: 12px; margin-bottom: 16px;
+}
+.lx-button-row {
+  display: flex; justify-content: center; gap: 8px; margin-bottom: 12px;
+}
+.lx-control-btn {
+  background: #4285f4; color: white; border: none; border-radius: 4px;
+  padding: 8px 16px; cursor: pointer; font-size: 13px; font-weight: 500;
+  transition: background-color 0.2s;
+}
+.lx-control-btn:hover { background: #3367d6; }
+.lx-progress-container {
+  margin-bottom: 8px;
+}
+.lx-progress-slider {
+  width: 100%; margin: 0; appearance: none; height: 6px;
+  background: #ddd; border-radius: 3px; outline: none;
+}
+.lx-progress-slider::-webkit-slider-thumb {
+  appearance: none; width: 18px; height: 18px; background: #4285f4;
+  border-radius: 50%; cursor: pointer;
+}
+.lx-progress-slider::-moz-range-thumb {
+  width: 18px; height: 18px; background: #4285f4; border-radius: 50%;
+  cursor: pointer; border: none;
+}
+.lx-status-text {
+  text-align: center; font-size: 12px; color: #666; margin-top: 4px;
+}
+.lx-text-window {
+  font-family: monospace; white-space: pre-wrap; border: 1px solid #90caf9;
+  padding: 12px; max-height: 260px; overflow-y: auto; margin-bottom: 12px;
+  line-height: 1.6;
+}
+.lx-attributes-panel {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 6px;
+  padding: 8px 10px; margin-top: 8px; font-size: 13px;
+}
+.lx-current-highlight {
+  border-bottom: 4px solid #ff4444;
+  font-weight: bold;
+  animation: lx-pulse 1s ease-in-out;
+}
+@keyframes lx-pulse {
+  0% { text-decoration-color: #ff4444; }
+  50% { text-decoration-color: #ff0000; }
+  100% { text-decoration-color: #ff4444; }
+}
+.lx-legend {
+  font-size: 12px; margin-bottom: 8px;
+  padding-bottom: 8px; border-bottom: 1px solid #e0e0e0;
+}
+.lx-label {
+  display: inline-block;
+  padding: 2px 4px;
+  border-radius: 3px;
+  margin-right: 4px;
+  color: #000;
+}
+.lx-attr-key {
+  font-weight: 600;
+  color: #1565c0;
+  letter-spacing: 0.3px;
+}
+.lx-attr-value {
+  font-weight: 400;
+  opacity: 0.85;
+  letter-spacing: 0.2px;
+}
+
+/* Add optimizations with larger fonts and better readability for GIFs */
+.lx-gif-optimized .lx-text-window { font-size: 16px; line-height: 1.8; }
+.lx-gif-optimized .lx-attributes-panel { font-size: 15px; }
+.lx-gif-optimized .lx-current-highlight { text-decoration-thickness: 4px; }
+&lt;/style&gt;
+&lt;div class=&quot;lx-animated-wrapper lx-gif-optimized&quot;&gt;
+  &lt;div class=&quot;lx-attributes-panel&quot;&gt;
+    &lt;div class=&quot;lx-legend&quot;&gt;Highlights Legend: &lt;span class=&quot;lx-label&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;Incident&lt;/span&gt;&lt;/div&gt;
+    &lt;div id=&quot;attributesContainer&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;lx-text-window&quot; id=&quot;textWindow&quot;&gt;
+    &lt;span class=&quot;lx-highlight lx-current-highlight&quot; data-idx=&quot;0&quot; style=&quot;background-color:#D2E3FC;&quot;&gt;A forklift operator was reversing down aisle 4 when they backed into a structural support column&lt;/span&gt;. The operator claimed they checked their mirrors but didn&amp;#x27;t see the column due to a blind spot created by an overloaded pallet on the forks. No injuries, but significant damage to the column and forklift.
+  &lt;/div&gt;
+  &lt;div class=&quot;lx-controls&quot;&gt;
+    &lt;div class=&quot;lx-button-row&quot;&gt;
+      &lt;button class=&quot;lx-control-btn&quot; onclick=&quot;playPause()&quot;&gt;▶️ Play&lt;/button&gt;
+      &lt;button class=&quot;lx-control-btn&quot; onclick=&quot;prevExtraction()&quot;&gt;⏮ Previous&lt;/button&gt;
+      &lt;button class=&quot;lx-control-btn&quot; onclick=&quot;nextExtraction()&quot;&gt;⏭ Next&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;lx-progress-container&quot;&gt;
+      &lt;input type=&quot;range&quot; id=&quot;progressSlider&quot; class=&quot;lx-progress-slider&quot;
+             min=&quot;0&quot; max=&quot;0&quot; value=&quot;0&quot;
+             onchange=&quot;jumpToExtraction(this.value)&quot;&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;lx-status-text&quot;&gt;
+      Entity &lt;span id=&quot;entityInfo&quot;&gt;1/1&lt;/span&gt; |
+      Pos &lt;span id=&quot;posInfo&quot;&gt;[0-96]&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  (function() {
+    const extractions = [{&quot;index&quot;: 0, &quot;class&quot;: &quot;Incident&quot;, &quot;text&quot;: &quot;A forklift operator was reversing down aisle 4 when they backed into a structural support column&quot;, &quot;color&quot;: &quot;#D2E3FC&quot;, &quot;startPos&quot;: 0, &quot;endPos&quot;: 96, &quot;beforeText&quot;: &quot;&quot;, &quot;extractionText&quot;: &quot;A forklift operator was reversing down aisle 4 when they backed into a structural support column&quot;, &quot;afterText&quot;: &quot;. The operator claimed they checked their mirrors but didn&amp;#x27;t see the column due to a blind spot created by an overloaded pallet on the forks. No injur&quot;, &quot;attributesHtml&quot;: &quot;&lt;div&gt;&lt;strong&gt;class:&lt;/strong&gt; Incident&lt;/div&gt;&lt;div&gt;&lt;strong&gt;attributes:&lt;/strong&gt; {}&lt;/div&gt;&quot;}];
+    let currentIndex = 0;
+    let isPlaying = false;
+    let animationInterval = null;
+    let animationSpeed = 1.0;
+
+    function updateDisplay() {
+      const extraction = extractions[currentIndex];
+      if (!extraction) return;
+
+      document.getElementById(&#x27;attributesContainer&#x27;).innerHTML = extraction.attributesHtml;
+      document.getElementById(&#x27;entityInfo&#x27;).textContent = (currentIndex + 1) + &#x27;/&#x27; + extractions.length;
+      document.getElementById(&#x27;posInfo&#x27;).textContent = &#x27;[&#x27; + extraction.startPos + &#x27;-&#x27; + extraction.endPos + &#x27;]&#x27;;
+      document.getElementById(&#x27;progressSlider&#x27;).value = currentIndex;
+
+      const playBtn = document.querySelector(&#x27;.lx-control-btn&#x27;);
+      if (playBtn) playBtn.textContent = isPlaying ? &#x27;⏸ Pause&#x27; : &#x27;▶️ Play&#x27;;
+
+      const prevHighlight = document.querySelector(&#x27;.lx-text-window .lx-current-highlight&#x27;);
+      if (prevHighlight) prevHighlight.classList.remove(&#x27;lx-current-highlight&#x27;);
+      const currentSpan = document.querySelector(&#x27;.lx-text-window span[data-idx=&quot;&#x27; + currentIndex + &#x27;&quot;]&#x27;);
+      if (currentSpan) {
+        currentSpan.classList.add(&#x27;lx-current-highlight&#x27;);
+        currentSpan.scrollIntoView({block: &#x27;center&#x27;, behavior: &#x27;smooth&#x27;});
+      }
+    }
+
+    function nextExtraction() {
+      currentIndex = (currentIndex + 1) % extractions.length;
+      updateDisplay();
+    }
+
+    function prevExtraction() {
+      currentIndex = (currentIndex - 1 + extractions.length) % extractions.length;
+      updateDisplay();
+    }
+
+    function jumpToExtraction(index) {
+      currentIndex = parseInt(index);
+      updateDisplay();
+    }
+
+    function playPause() {
+      if (isPlaying) {
+        clearInterval(animationInterval);
+        isPlaying = false;
+      } else {
+        animationInterval = setInterval(nextExtraction, animationSpeed * 1000);
+        isPlaying = true;
+      }
+      updateDisplay();
+    }
+
+    window.playPause = playPause;
+    window.nextExtraction = nextExtraction;
+    window.prevExtraction = prevExtraction;
+    window.jumpToExtraction = jumpToExtraction;
+
+    updateDisplay();
+  })();
+&lt;/script&gt;" width='100%' height='600px' style='border: 1px solid #ddd; border-radius: 8px;'></iframe><hr style='margin: 40px 0; border: 0; border-top: 1px solid #ccc;'></body></html>

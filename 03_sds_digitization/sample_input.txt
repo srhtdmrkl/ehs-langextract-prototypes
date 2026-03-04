@@ -1,0 +1,61 @@
+SECTION 1: IDENTIFICATION
+Product Name: Industrial Degreaser Pro
+Product Code: IDP-774
+Manufacturer: CleanTech Solutions Inc.
+Emergency Phone: 1-800-555-0199
+
+SECTION 2: HAZARD IDENTIFICATION
+Signal Word: DANGER
+Hazard Statements: Causes severe skin burns and eye damage. May be fatal if swallowed and enters airways. Flammable liquid and vapor.
+
+SECTION 3: COMPOSITION/INFORMATION ON INGREDIENTS
+Chemical Name          CAS No.     Weight-%
+Sodium Hydroxide       1310-73-2   10-15
+Isopropanol            67-63-0     5-10
+Water                  7732-18-5   Balance
+
+SECTION 8: EXPOSURE CONTROLS/PERSONAL PROTECTION
+Eye/Face Protection: Wear chemical splash goggles and face shield.
+Skin Protection: Wear chemical-resistant gloves (Nitrile or Neoprene). Wear impervious apron to prevent skin contact.
+Respiratory Protection: Use NIOSH-approved respirator if ventilation is inadequate.
+
+SECTION 10: STABILITY AND REACTIVITY
+Reactivity: Reacts violently with strong acids.
+Incompatible Materials: Strong oxidizing agents, acids, aluminum, zinc.
+---
+1. IDENTIFICATION OF THE SUBSTANCE/PREPARATION
+Product Identifier: Rust-Off Penetrating Oil
+Recommended Use: Lubricant and rust penetrant.
+
+2. HAZARDS IDENTIFICATION
+Classification: Flammable Aerosol - Category 1.
+Signal Word: Warning
+Hazard Statements: Extremely flammable aerosol. Contains gas under pressure; may explode if heated.
+
+3. COMPOSITION
+Name: Distillates (petroleum), hydrotreated light
+CAS#: 64742-47-8
+
+8. EXPOSURE CONTROLS / PERSONAL PROTECTION
+Personal Protection Equipment:
+Eyes: Safety glasses with side shields are recommended.
+Hands: Wear protective gloves. Viton or Nitrile are recommended.
+
+10. STABILITY AND REACTIVITY
+Conditions to Avoid: Heat, sparks, flames.
+Materials to Avoid: Strong oxidizers.
+---
+SAFETY DATA SHEET
+Section 1: Identification
+Product: Simple Wipe Disinfectant
+Active Ingredient: Benzalkonium Chloride (CAS: 8001-54-5)
+
+Section 2: Hazard Identification
+Note: This product is not classified as hazardous according to OSHA Hazard Communication Standard.
+Signal Word: None.
+
+Section 8: Personal Protection
+General ventilation is sufficient. No special protective equipment is required for normal handling. If splashing is expected, safety glasses are advised.
+
+Section 10: Stability
+Stable under normal conditions. Do not mix with bleach or anionic soaps.
